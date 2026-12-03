@@ -1,0 +1,678 @@
+\documentclass{amsart}
+
+\makeatletter\@ifundefined{quote}{\newenvironment{quote}{\list{}{\rightmargin\leftmargin}\item\relax}{\endlist}}{}\makeatother
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\RS}{\textup{(R$_s$)}}
+\newcommand{\UD}{\textup{(D)}}
+
+\title[Ulam sequences of positive upper density have a hidden frequency on average]{Ulam sequences of positive upper density\\ have a hidden frequency on average}
+\author{Andrei Shostka}
+\address{Independent Researcher, Novi Sad, Serbia. ORCID 0009-0005-3524-6136}
+\email{a.d.shostka@gmail.com}
+
+\subjclass[2020]{Primary 11B13; Secondary 11B83, 11K06}
+\keywords{Ulam sequence, $s$-additive sequence, sum-free set, spectral measure, hidden frequency}
+
+\date{3 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Steinerberger observed a hidden frequency in the Ulam sequence $U(1,2)$: at one real $\alpha$, $\cos(\alpha a_n)<0$ for all but four of its first $10^7$ terms. We prove that such a frequency is forced, on average, in every Ulam sequence of positive upper density $d$: it has one fixed frequency $\theta\notin\Z$ such that, for every $t<d/(1-d)$, the mean of $\cos(2\pi a\theta)$ over its terms $a\le N$ is at most $-t$ for infinitely many $N$. We do not know whether $U(1,2)$ has positive upper density, nor do we show that $\theta$ is the frequency observed. The proof uses one consequence of Ulam's rule: all but finitely many terms have at most one representation as a sum of two distinct terms. It therefore applies to every set of positive integers of positive upper density in which all but finitely many elements have at most $s$ such representations. Such a set's overlaps with its shifts by its own elements have a finite sum, and this forces the measure on the circle whose Fourier coefficients are its two-point correlations along suitable cutoffs to carry, in atoms off zero, at least the mass of its atom at zero; $\theta$ is one of these atoms. Element by element, finitely many of these atoms give a negative cosine to every element outside a set of density zero fixed by the measure, with finitely many exceptions, each the smaller summand of a positive share of the elements at those cutoffs. In general, the argument can say neither how many frequencies are needed nor that all large $N$ work: we construct sum-free sets on which no single frequency suffices, for every $K$ one on which no $K$ atoms suffice, and one on which `infinitely many $N$' cannot become `all large $N$'. On forty-eight Ulam sequences $U(a,b)$ with $a,b$ odd, coprime and $9\le a<b\le30$, computed up to $10^8$, every member except four has a negative cosine at one of two measured spectral lines of its sequence.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The hidden signal}\label{sec:signal}
+For coprime integers $0<a<b$ the \emph{Ulam sequence} $U(a,b)$ starts with the initial terms $a,b$ and continues with the least integer greater than the last term that has exactly one representation as a sum of two distinct earlier terms. The sequence $U(1,2)$ is the one posed by Ulam \cite[p.~ix]{Ulam1964}. In the abstract of his paper on it, Steinerberger \cite{St} reported that %
+``there seems to exist a real $\alpha\sim 2.5714474995\ldots$ such that $\{\alpha a_n \bmod 2\pi : n\in\N\}$ generates an absolutely continuous non-uniform measure supported on a subset of $\T$. Indeed, for the first $10^7$ elements of Ulam's sequence, $\cos(2.5714474995\, a_n)<0$ for all $a_n\notin\{2,3,47,69\}$.''
+He found the same phenomenon for other initial values \cite[\S2.4]{St}, and wrote: %
+``we also believe that the phenomenon might be related to some interesting mechanism in additive combinatorics and of independent interest'' \cite[\S2.2]{St}.
+Figure~\ref{fig:phase} shows this for three sequences.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_phase.pdf}
+\caption{The phases $\theta n\bmod1$ of the terms $n\le10^6$ (shaded) and of $n=x+y$ over the pairs of terms $x<y$ with $x+y\le2\cdot10^4$ (line), as histograms of unit area. The cosine $\cos(2\pi\theta n)$ is negative between the dotted lines. (a)~$U(1,2)$ at the frequency printed by Steinerberger, $\theta=\alpha/2\pi$ with $\alpha=2.5714474995$. (b)~$U(2,3)$ at the frequency of its highest spectral peak, $\theta=0.1854175581$. (c)~The sequence grown by the same rule from the start $\{2,3\}\cup R$, where $R=\{4,5,7,10,11,12,15,23,32,33,34,51,52,53\}$ was drawn at random, at the frequency of its highest spectral peak, $\theta=0.1086047000$. These frequencies are observed spectral peaks, not atoms shown to exist.}\label{fig:phase}
+\end{figure}
+
+This note proves that a frequency of this kind is forced by Ulam's rule, in an averaged form: every Ulam sequence of positive upper density has one fixed nonzero frequency with a negative mean cosine at infinitely many scales (Corollary~\ref{cor:ulam}). Element by element, finitely many frequencies give every term outside a finite set and a set of density zero a negative cosine at one of them (Corollary~\ref{cor:cprime}). The proof uses a single consequence of the rule, a bound on the number of representations, so the statement holds in a class of sets that contains every Ulam sequence of positive upper density (Theorem~\ref{thm:main}). The mechanism is that the overlaps of such a set with its shifts by its own elements have a finite sum, so only finitely many of them exceed any fixed threshold, though a single shift may still overlap it heavily (Section~\ref{sec:idea}). Here a \emph{scale} is a cutoff $N$, and the mean cosine at $\theta$ and scale $N$ is the mean of $\cos(2\pi a\theta)$ over the elements $a\le N$. For $U(1,2)$ positive density is open; in Chojecki's words, %
+``Proving (or disproving) positive density remains a central open problem'' \cite[\S8]{Ch1}. For positive upper density we know of no proof either.
+
+\enlargethispage{2pt}Agama \cite{Agama} states a proof, by way of addition chains, that $U(1,2)$ has natural density zero; this note does not rely on it. Hinman, Kuca, Schlesinger and Sheydvasser prove that the density of $U(1,n)$ is at most $(n+1)/(3n)$, and that of $U(1,2)$ at most $6/17$ \cite[Corollary~2.2 and Theorem~2.6]{HKSS}. For the growth of $U(1,2)$, Cl\'ement and Steinerberger prove that its $n$-th term is at most $1.454^n$ for all large $n$ \cite[Theorem~2]{ClSt}, and Kravitz that it is at most $e^{C\sqrt n}$ for a constant $C$ \cite[Theorem~1.1]{Kr}. Kravitz's proof uses that consecutive terms have ratio at most $2$ and that every integer with exactly one representation as a sum of two distinct terms is a term, but not that integers with several representations are omitted \cite[\S1]{Kr}; it is that omission which gives the property \RS{} with $s=1$ used here.
+
+A \emph{regular} Ulam sequence, one whose successive differences are eventually periodic, has positive density, and for it Theorem~\ref{thm:main}(II) holds even at all large scales (Remark~\ref{rem:converge}). An Ulam sequence with only finitely many even terms is regular \cite[Theorem~2]{Finch1991}, and $U(2,v)$ has exactly two even terms for every odd $v\ge5$ \cite[Theorem~1]{SS}.
+
+\subsection{The result}\label{sec:result}
+Let $A$ be an infinite set of positive integers, $A(N)=|A\cap[1,N]|$, and $s\ge0$ an integer. We write $\T=\R/\Z$, $\e(x)=\exp(2\pi i x)$, and assume:
+\begin{itemize}
+\item[\RS] every element $z$ of $A$ outside a finite set $E$ has at most $s$ representations $z=x+y$ with $x,y\in A$ and $x<y$ (a double $z=x+x$ is not counted);
+\item[\UD] the upper density $d=\limsup_N A(N)/N$ is positive.
+\end{itemize}
+Every infinite sequence obtained from a finite start by the rule `the next term is the least integer greater than the last term that has exactly $s$ representations as a sum of two distinct earlier terms' satisfies \RS{} with $E$ the start. Indeed, a term enters with exactly $s$ representations, and every later term is larger, so its count never changes. For $s=1$ and the start $\{a,b\}$ these are the Ulam sequences; for $s\ge1$ and a start of $2s$ terms, the $s$-additive sequences of Queneau \cite{Queneau1972} (see \cite{Finch1991}). Sections~\ref{sec:proof} and~\ref{sec:sharp} use only this property of the rule.
+
+A sequence of \emph{scales} is a sequence $N_1<N_2<\cdots$ with $A(N_j)/N_j\to d$ along which, for every $h\in\Z$, the limit
+\[
+\gamma(h)=\lim_{j\to\infty}\frac{1}{N_j}\,\#\{1\le m\le N_j:\ m\in A,\ m+h\in A\}
+\]
+exists. Scales exist, and for every sequence of scales there is a unique positive measure $\sigma$ on $\T$ with $\int\e(h\theta)\,d\sigma(\theta)=\gamma(h)$ for every $h$ (Lemma~\ref{lem:measure}). Let $w_0=\sigma(\{0\})$, and let $P$ be the total mass of the atoms of $\sigma$ in $\T\setminus\{0\}$.
+
+\newpage
+\begin{theorem}\label{thm:main}
+Assume \RS{} and \UD{}, and fix scales $(N_j)$.
+\begin{itemize}
+\item[(I)] $P\ge w_0\ge d^2$. In particular $\sigma$ has atoms at nonzero frequencies, and $d\le1/2$.
+\item[(II)] There is one atom $\theta\ne0$ of $\sigma$ such that
+\[
+\liminf_{j\to\infty}\frac{1}{A(N_j)}\sum_{a\in A,\ a\le N_j}\cos(2\pi a\theta)\ \le\ -\frac{w_0}{P}.
+\]
+In particular, for every $t<w_0/P$, and so for every $t<d/(1-d)$, this one $\theta$ satisfies
+\[
+\sum_{a\in A,\ a\le N_j}\cos(2\pi a\theta)\ \le\ -t\,A(N_j)\qquad\text{for infinitely many } j.
+\]
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}[Ulam sequences]\label{cor:ulam}
+Let $A$ be an Ulam sequence, or an $s$-additive sequence, of positive upper density $d$. There is a real $\theta\notin\Z$ such that, for every $t<d/(1-d)$,
+\[
+\sum_{a\in A,\ a\le N}\cos(2\pi a\theta)\ \le\ -t\,A(N)\qquad\text{for infinitely many } N.
+\]
+Consequently, an Ulam sequence in which every real $\theta\notin\Z$ satisfies
+\[
+\liminf_{N\to\infty}\frac{1}{A(N)}\sum_{a\in A,\ a\le N}\cos(2\pi a\theta)\ \ge\ 0
+\]
+has upper density zero.
+\end{corollary}
+
+This is Theorem~\ref{thm:main}(II) read on such a sequence, which satisfies \RS{} with $E$ its initial terms ($s=1$ for an Ulam sequence); the scales $N_j$ are among the $N$, and a positive $t<d/(1-d)$ exists when $d>0$. For $U(1,2)$ the hypothesis is open. The corollary can be tested where everything is proved: $U(2,5)$ has exactly two even terms \cite[Theorem~1]{SS}, so it is regular and has positive density, and at $\theta=\frac12$ every odd term has cosine $-1$, so the mean cosine tends to $-1$; and $\frac12$ is an atom of $\sigma$ for every choice of scales (Remark~\ref{rem:oneclass}). Funayama's preprints give, by computer-assisted proofs that they say have not yet been checked by an expert, sequences produced by Ulam's rule from finitely many initial terms that are not eventually periodic and have positive upper density. One has an irrational frequency and exactly $21$ terms outside the middle third at that frequency \cite{Fun12}. Another has consecutive terms that differ by at most $6$, and it has no asymptotic density \cite[Theorem~7 and Remark~10]{Fun15}. Theorem~\ref{thm:main} applies to both.
+
+Element by element, in the setting of Theorem~\ref{thm:main} with its scales and its measure $\sigma$:
+
+\begin{corollary}\label{cor:cprime}
+There are finitely many atoms $\theta_1,\dots,\theta_k\ne0$ of $\sigma$ such that every $a\in A$ outside a finite set and a set of density zero (an \emph{exceptional set}) has $\cos(2\pi a\theta_i)<0$ for some $i\le k$.
+\end{corollary}
+
+\emph{On average.} Theorem~\ref{thm:main}(II) is a statement about averages: one fixed nonzero frequency, the same for every $t<w_0/P$, has mean cosine at most $-t$ at infinitely many of the chosen scales. It is not claimed that the mean cosine is at most $-w_0/P$ itself at infinitely many scales. The theorem does not give a Fourier--Bohr coefficient of $A$ at $\theta$, and `infinitely many' cannot in general become `all large' (Theorem~\ref{thm:scales}).
+
+\emph{Element by element.} Say that frequencies $\theta_1,\dots,\theta_k$ \emph{serve} an element $a$ if $\cos(2\pi a\theta_i)<0$ for some $i\le k$. Corollary~\ref{cor:cprime}, proved in Section~\ref{sec:proof}, says that finitely many atoms of $\sigma$ serve every element outside a finite set and a set of density zero.
+
+\emph{What the argument cannot give.} The corollary gives no bound on $k$, and over the class there is no bound that holds at all densities. Theorem~\ref{thm:onefreq} constructs a sum-free set ($s=0$), not an Ulam sequence, on which no single frequency serves; on it three atoms of $\sigma$ serve and no two atoms do (Proposition~\ref{prop:twoatoms}). For every $K$ the class contains a set that no $K$ atoms serve, and the densities of these sets tend to zero as $K$ grows (Proposition~\ref{prop:nobound}). So the bound on representations alone does not bound the number of atoms, and a bound for Ulam sequences, if there is one, could use what Sections~\ref{sec:proof} and~\ref{sec:sharp} do not: the minimality of a term, the word `exactly', or the start.
+
+For Ulam sequences themselves we compare with computation. For $U(1,2)$, in Steinerberger's data quoted above, all but four of the first $10^7$ terms, namely $2,3,47,69$, have a negative cosine at his frequency. Section~\ref{sec:family} reports computations, up to $10^8$, on the forty-eight Ulam sequences $U(a,b)$ with $a$ and $b$ odd and coprime and $9\le a<b\le30$. At two measured spectral lines of each of them, every member below $10^8$ except four in all, each below $4000$, has a negative cosine at one of the two.
+
+\subsection{The idea}\label{sec:idea}
+At one scale, a finite set of density $\delta>0$ with few enough solutions of $x+y=z$ for that $\delta$ has a nonzero frequency at which its Fourier coefficient has a large negative real part (Section~\ref{sec:prior}), and that frequency may move with the scale. The one-scale statement is well known; Theorem~\ref{thm:main} gives, for every set with \RS{} and \UD{}, one frequency with a negative mean cosine at infinitely many scales (Section~\ref{sec:prior} says what Ross and Chojecki prove in this direction).
+
+In words, for each $\varepsilon>0$, at most $s/\varepsilon$ of the shifts of $A$ by its own elements meet it in a limiting share of at least $\varepsilon$ of its elements, though a single shift may carry a large share: in $U(1,2)$ the term $2$ occurs in $36.9$ per cent of the sums (Remark~\ref{rem:summands}). In each panel of Figure~\ref{fig:phase}, fewer than a tenth of the pairs $x<y$ of terms with $x+y\le2\cdot10^4$ have their sum in the half-circle where the cosine is negative, which holds all the terms but at most seven. An element $a$ of $A$, held fixed while the scale grows, is a shift at which $A$ meets its own translate only in a set of density $\gamma(a)$ along the scales, and the bound on representations makes these densities summable along $A$: $\sum_{a\in A}\gamma(a)\le sd$ (Lemma~\ref{lem:sum}), so $\gamma(a)<\varepsilon$ at all but finitely many elements $a$. The measure $\sigma$ turns this into fixed frequencies, as follows. Write $\Gamma(a)=w_0+\sum_i w_i\cos(2\pi a\theta_i)$ for the almost periodic part of the correlation, a sum over the atoms $\theta_i\neq0$ with masses $w_i$. Apart from a finite set and a set of density zero, $\Gamma$ must nearly vanish at the elements of $A$, because the rest of the correlation, which comes from the part of $\sigma$ without atoms, is small outside a set of density zero (Wiener's lemma; Proposition~\ref{prop:c}). Since $\Gamma(a)\ge w_0-P$ and $w_0\ge d^2>0$ (Lemma~\ref{lem:zero}), atoms off zero must exist, and $P\ge w_0$ (Theorem~\ref{thm:main}(I)). So, apart from the finite set and the set of density zero, $\sum_iw_i\cos(2\pi a\theta_i)$ is nearly $-w_0$ at the elements $a$ of $A$, and the cosines at the atoms are negative there on average. Averaging over the elements up to each scale and over the masses then leaves one atom with a negative mean cosine at infinitely many scales.
+
+%
+Under positive upper density, the bound on representations thus forces a frequency on average. The argument does not show that the forced frequency is the one Steinerberger observed (Question~\ref{q:which}). Its first step is in Ross's thesis, which reads the correlation at an element as the number of times the element is used as a summand and, granting conjectures on the spectrum, derives a form of the second step (Section~\ref{sec:prior}).
+
+The same count says which elements can escape all the atoms of Corollary~\ref{cor:cprime}: outside a set of density zero determined by $\sigma$, only finitely many, each of them the smaller summand of a positive share of the elements along the chosen scales (Remark~\ref{rem:summands}). For $U(1,2)$, Ross observed that Steinerberger's four exceptions were its most frequent summands among its first $10^4$ terms \cite[\S7.1.2]{Ross}.
+
+Density alone gives nothing of this kind: for a random set of density $d$, each positive integer in it independently with probability $d$, the measure $\sigma$ almost surely has no atom off zero (Remark~\ref{rem:random}). Without the bound on representations the conclusion can fail.
+
+\subsection{Prior work, and what this note adds}\label{sec:prior}
+At one scale, Green and Ruzsa \cite[Lemma~7.1]{GR} consider a subset of density at least $1/4$ of a finite abelian group of order $n$ with at most $\eta n^2$ solutions of $x+y=z$, and give an upper bound on the least real part of its Fourier coefficients that is negative when $\eta$ is small. Deshouillers and Lev \cite[\S2]{DL} call a large Fourier coefficient of a sum-free set ``well-known'' and bound its modulus in groups of prime order by ``a standard argument''. Ross \cite[Theorem~5.2, Corollary~5.3]{Ross} gives a similar statement for a finite set of integers with few solutions of $x+y=z$, with the sign of the real part, and notes that $T(U(a,b)_N)\le 3N$ for the number $T$ of such solutions in $U(a,b)_N=U(a,b)\cap[1,N]$ \cite[p.~52]{Ross}.
+
+For one fixed frequency, Ross considers a set of positive integers of density $\delta>0$ with at most $cN^{2-\epsilon}$ solutions of $x+y=z$ below every $N$ and, assuming
+%
+``that $\alpha$ is a nonzero limiting point of the $\alpha_N$ that the theorem guarantees us'' (the frequencies of his one-scale theorem) and
+%
+``that the limit $\widehat{A}(\alpha)$ does in fact exist'', states that his normalised Fourier coefficient, the limit $\widehat{A}(\alpha)$ of the complex numbers $N^{-1}\sum_{t<N}1_A(t)\exp(it\alpha)$, has modulus at least $\delta^2/2$ \cite[Theorems~5.2 and~5.4]{Ross}. Chojecki \cite{Ch2} proves for $U(1,2)$ that
+%
+``positive upper density forces a one-dimensional Kronecker component in a Furstenberg limit of the actual Ulam orbit'', with an atom of a spectral measure at a frequency that is not shown to be nonzero in general, and names as the step needed
+%
+``to pass from varying phases to one fixed angle on the raw sequence'' a stabilisation of the maximising phases, which is not proved there \cite[\S9, item~2]{Ch2}.
+
+Chapter~6 of Ross's thesis holds the nearest precursor of the element-by-element statement: for an Ulam sequence $A$ he reads the correlation at $x$ as
+%
+``the number of times $x$ is used as a summand in $A$'' \cite[p.~68]{Ross} and, assuming that the spectrum lies on the multiples of one $\alpha$ and granting two conjectures on it \cite[Conjectures~5.8 and~6.2]{Ross}, shows that an element $x$ close to $0$ modulo $2\pi/\alpha$
+%
+``appears as a summand for elements of $A_N$ $\Omega(N)$ times'' \cite[Theorem~6.5, Corollary~6.7]{Ross}. Proposition~\ref{prop:c} is an analogous implication without the conjectures and without the assumption on the spectrum, with two changes: its premise is a large almost periodic part $\Gamma(a)$ rather than nearness of $a$ to $0$ at one angle, and its conclusion, that $a$ is a summand for a positive share of the elements, holds along the chosen scales; it holds at the price of a set of density zero (Wiener's lemma), and Lemma~\ref{lem:sum} adds the count that leaves only finitely many such elements (Remark~\ref{rem:summands}).
+
+The correlations of a set split into a part negligible in density and an almost periodic part (\cite[\S1.3]{BHK}; with no ergodicity assumed, \cite[\S2.4]{Griesmer}); for a set of positive upper density this split is the standard route to a Bohr neighbourhood of zero that lies in the difference set outside a set of density zero. It also gives part (I) of Theorem~\ref{thm:main}: at the elements of $A$ the bound on representations makes the correlation itself small, so the almost periodic part is small there up to a set of density zero.
+
+For $U(1,2)$, Funayama \cite{Fun2} decomposes the diffraction measure, which is $\sigma$ when the correlations converge, into atoms on the multiples of Steinerberger's frequency $\alpha/2\pi$ and an absolutely continuous part. He assumes that the correlations and the distribution of the terms modulo that frequency converge, that the frequency is irrational, and that the covariances are square-summable, and he calls the result close to a reformulation of its assumptions. If moreover the density is positive and the terms outside the middle third have density zero, $\alpha/2\pi$ is an atom \cite[Theorem~2 and Remark~4]{Fun2}. Theorem~\ref{thm:main} assumes none of this, but it does not identify its frequency.
+
+This note proves items 1--4 below and computes item 5.
+\begin{enumerate}
+\item Theorem~\ref{thm:main}(II): one fixed nonzero frequency, the same for every $t<w_0/P$, at which the raw cosine sum along $A$ is at most $-t\,A(N_j)$ at infinitely many of the chosen scales, for every $s$ and every set with \RS{} and \UD{}, with no hypothesis of ergodicity or of equal means. Part (II) concerns the cosine sum at one fixed angle, and its frequency is not shown to be the limit of the maximising phases of \cite{Ch2}.
+\item Theorem~\ref{thm:onefreq}: a sum-free set on which every frequency $\theta$ leaves, for every $\delta>0$, a positive share of the elements $a$ with $a\theta$ within $\delta$ of an integer (property (ii)). No pull-back of an open sum-free subset of the circle has this property, and on this set three atoms are needed (Proposition~\ref{prop:twoatoms}). On the circle, the pull-back of Lev's sum-free set \cite{Lev} along an irrational rotation is already served by no multiple of its frequency, but it is served by two frequencies (Section~\ref{sec:onefreq}). The five-point set of Theorem~\ref{thm:onefreq} is a standard object of finite geometry, and the pull-back device is classical (Remark~\ref{rem:print1}).
+\item Proposition~\ref{prop:nobound}: for every $K$, a sum-free set that no $K$ atoms serve; the densities of these sets tend to zero as $K$ grows, so over the class no bound on the number of atoms holds at all densities.
+\item Theorem~\ref{thm:scales}: the scales in (II) cannot in general be all large scales.
+\item Numerically, on each of the forty-eight Ulam sequences $U(a,b)$ with $a$ and $b$ odd and coprime and $9\le a<b\le30$: two spectral lines between $10^7$ and $10^8$ with no common fundamental frequency detected through harmonic order $12$ (Section~\ref{sec:family}). They bear on a conjecture of Gibbs \cite{Gibbs} and on a question of Ross \cite[Question~3.7]{Ross} (Section~\ref{sec:lit}).
+\end{enumerate}
+To our knowledge, neither Theorem~\ref{thm:main}(II) nor property (ii) of Theorem~\ref{thm:onefreq} has appeared in the literature, and Theorem~\ref{thm:main}(I) has not been stated before in this generality, although it follows in a few lines from the generic split above. Nor, to our knowledge, has a pair of spectral lines of one Ulam sequence with no common fundamental frequency detected through harmonic order $12$ appeared in print, although Ross reports, in four Ulam sequences, spectral values that he could not account for by multiples of one frequency \cite[\S5.2.1]{Ross}; for three of those sequences Funayama finds no peak outside the multiples of one frequency \cite[\S4.1]{Fun2} (Section~\ref{sec:lit}).
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:cprime}}\label{sec:proof}
+
+Throughout this section $A$ satisfies \RS{} and \UD{}, the scales $(N_j)$ are fixed, and $\gamma,\sigma,w_0,P$ are as in Section~\ref{sec:result}; the proof follows the outline of Section~\ref{sec:idea}. Sections~\ref{sec:measure}--\ref{sec:cont} build $\sigma$ and prove what the outline uses: $w_0\ge d^2$ (Lemma~\ref{lem:zero}), the summability (Lemma~\ref{lem:sum}) and the exceptional set (Proposition~\ref{prop:c}); Section~\ref{sec:pfmain} proves Theorem~\ref{thm:main}, and Section~\ref{sec:pfcor} Corollary~\ref{cor:cprime}. No ergodic decomposition is used, and the proof is self-contained apart from Herglotz's theorem. Write $f$ for the indicator of $A$.
+
+\subsection{The measure}\label{sec:measure}
+\begin{lemma}\label{lem:measure}
+Scales exist. For any scales, $\gamma(0)=d$, $\gamma\ge0$, $\gamma(-h)=\gamma(h)$, and there is a unique positive measure $\sigma$ on $\T$ with $\int\e(h\theta)\,d\sigma=\gamma(h)$ for all $h$; it is symmetric and $\sigma(\T)=d$.
+\end{lemma}
+\begin{proof}
+The numbers $C_N(h)=\#\{m\le N: m,m+h\in A\}/N$ lie in $[0,1]$, so a diagonal subsequence of any $N'_j$ with $A(N'_j)/N'_j\to d$ makes them all converge; $NC_N(-h)$ and $NC_N(h)$ differ by at most $|h|$. For complex $c_1,\dots,c_H$,
+\[
+0\le\frac1N\sum_{m=1}^{N}\Bigl|\sum_{h=1}^{H}c_h f(m+h)\Bigr|^2=\sum_{h,h'}c_h\bar c_{h'}\,C_N(h-h')+o(1)\quad(N\to\infty),
+\]
+so $\gamma$ is positive definite, and Herglotz's theorem gives $\sigma$. It is symmetric because $\gamma$ is real and even.
+\end{proof}
+
+Lemma~\ref{lem:measure} is standard \cite[Ch.~4, \S2]{KN}: correlation functions along an increasing sequence of integers exist \cite[Ch.~4, Lemma~2.3]{KN} and are positive definite \cite[Ch.~4, Lemma~2.5]{KN}.
+
+\begin{lemma}\label{lem:zero}
+$w_0\ge d^2$.
+\end{lemma}
+\begin{proof}
+Let $K_H(\theta)=|H^{-1}\sum_{h=1}^{H}\e(h\theta)|^2$. Then $0\le K_H\le1$, $K_H(0)=1$ and $K_H(\theta)\to0$ for $\theta\ne0$, so $\int K_H\,d\sigma\to w_0$. By the display in the proof of Lemma~\ref{lem:measure} with $c_h=1/H$, $\int K_H\,d\sigma=H^{-2}\sum_{h,h'}\gamma(h-h')$ is the limit along the scales of $N^{-1}\sum_{m\le N}D_H(m)^2$, where $D_H(m)=H^{-1}\sum_{h=1}^{H}f(m+h)$. For each $N$, Cauchy--Schwarz gives $N^{-1}\sum_{m\le N}D_H(m)^2\ge(N^{-1}\sum_{m\le N}D_H(m))^2$, and $\sum_{m\le N}D_H(m)=A(N)+O(H)$. Let $N=N_j$ with $j\to\infty$ and $H$ fixed: $\int K_H\,d\sigma\ge d^2$. Then let $H\to\infty$.
+\end{proof}
+
+\subsection{The one use of the bound on representations}\label{sec:sum}
+\begin{lemma}\label{lem:sum}
+$\sum_{a\in A}\gamma(a)\le sd$. For $s=0$, $\gamma(a)=0$ for every $a\in A$.
+\end{lemma}
+\begin{proof}
+Fix $M,N\ge1$ and count the pairs $(a,m)\in A\times A$ with $a\le M$, $m\le N$ and $z=a+m\in A$. Let $E'$ be the finite set of elements of $A$ that lie in $E$ or are at most $2M$. If $z\notin E'$, then $z>2M\ge 2a$, so $a<m$: the pair is a representation of $z$ with its smaller summand first, and $z$ has at most $s$ of them. The elements of $E'$ have at most $c(M)=M\,|E'|$ pairs in all, since $a\le M$ and $z$ fix $m$; this number does not depend on $N$. Hence
+\[
+\sum_{a\in A,\ a\le M}\#\{m\le N:\ m\in A,\ m+a\in A\}\le s\,A(M+N)+c(M).
+\]
+Divide by $N=N_j$ and let $j\to\infty$ with $M$ fixed; since $A(M+N)\le A(N)+M$, the right side divided by $N_j$ tends to $sd$, so $\sum_{a\in A,\,a\le M}\gamma(a)\le sd$. The terms are nonnegative; let $M\to\infty$.
+\end{proof}
+
+Here $a\le M$ stays fixed while the scale grows: the bound on representations, a statement about each scale, then becomes summability of the limit correlations along the set's own elements.
+
+\subsection{The continuous part, and the exceptional set}\label{sec:cont}
+Split $\sigma=w_0\delta_0+\sigma_p+\sigma_c$, where $\sigma_p=\sum_i w_i\delta_{\theta_i}$ collects the atoms $\theta_i\ne0$ (with $\sum_i w_i=P$) and $\sigma_c$ has no atoms. Correspondingly, since $\sigma$ is symmetric (Lemma~\ref{lem:measure}), $\gamma=w_0+\gamma_p+\gamma_c$ with $\gamma_p(h)=\sum_i w_i\cos(2\pi h\theta_i)$, and we put $\Gamma(h)=w_0+\gamma_p(h)=\gamma(h)-\gamma_c(h)$.
+
+\begin{lemma}[Wiener]\label{lem:wiener}
+For a finite positive measure $\nu$ on $\T$ without atoms, $H^{-1}\sum_{h=1}^{H}|\hat\nu(h)|^2\to0$.
+\end{lemma}
+\begin{proof}
+$(2H+1)^{-1}\sum_{|h|\le H}|\hat\nu(h)|^2=\iint\Delta_H(\theta-\theta')\,d\nu\,d\nu$ with $\Delta_H(x)=(2H+1)^{-1}\sum_{|h|\le H}\e(hx)$; $|\Delta_H|\le1$, $\Delta_H(0)=1$ and $\Delta_H(x)\to0$ for $x\ne0$, so the integral tends to $(\nu\times\nu)(\text{diagonal})=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:c}
+For $\varepsilon>0$ let $F_\varepsilon=\{a\in A:\gamma(a)\ge\varepsilon\}$ and $Z_\varepsilon=\{h\ge1:|\gamma_c(h)|\ge\varepsilon\}$. Then $|F_\varepsilon|\le sd/\varepsilon$, $Z_\varepsilon$ has natural density zero and depends only on $\sigma$ and $\varepsilon$, and
+\[
+\{a\in A:\ \Gamma(a)\ge2\varepsilon\}\subseteq F_\varepsilon\cup Z_\varepsilon .
+\]
+\end{proposition}
+\begin{proof}
+The bound on $F_\varepsilon$ is Lemma~\ref{lem:sum}. By Lemma~\ref{lem:wiener} with $\nu=\sigma_c$, $\#(Z_\varepsilon\cap[1,H])\le\varepsilon^{-2}\sum_{h\le H}|\gamma_c(h)|^2=o(H)$. If $a\in A$ lies in neither set, $\Gamma(a)=\gamma(a)-\gamma_c(a)<2\varepsilon$, and $\Gamma(a)>-\varepsilon$ since $\gamma(a)\ge0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{sec:pfmain}
+\emph{(I).} $w_0\ge d^2$ is Lemma~\ref{lem:zero}. Fix $\varepsilon>0$. The set $F_\varepsilon\cup Z_\varepsilon$ has density zero and $A$ has positive upper density, so some $a\in A$ lies outside it; then $w_0-P\le\Gamma(a)<2\varepsilon$. Hence $P\ge w_0$. Finally $d=\sigma(\T)\ge w_0+P\ge2w_0\ge2d^2$.
+
+\emph{(II).} For $j$ so large that $A(N_j)>0$, put $g_j(\theta)=-A(N_j)^{-1}\sum_{a\in A,\,a\le N_j}\cos(2\pi a\theta)\in[-1,1]$.
+
+\emph{Step 1: $\liminf_j\sum_i w_ig_j(\theta_i)\ge w_0$.} Fix $\varepsilon>0$ and let $X=\{a\in A:\Gamma(a)\ge2\varepsilon\}$. For $a\in A\setminus X$, $\sum_iw_i\cos(2\pi a\theta_i)<-w_0+2\varepsilon$; for $a\in X$ it is at most $P$. Summing over $a\le N_j$,
+\[
+\sum_i w_i\sum_{a\in A,\,a\le N_j}\cos(2\pi a\theta_i)\le(-w_0+2\varepsilon)A(N_j)+(P+w_0)\,|X\cap[1,N_j]|.
+\]
+By Proposition~\ref{prop:c}, $|X\cap[1,N_j]|=o(N_j)$, and $N_j/A(N_j)\to1/d$. Divide by $-A(N_j)$, take $\liminf_j$, and let $\varepsilon\to0$.
+
+\emph{Step 2: one atom for every $t$.} Put $G_i=\limsup_jg_j(\theta_i)\in[-1,1]$. The functions $i\mapsto1-g_j(\theta_i)$ are nonnegative, so Fatou's lemma for the finite measure $(w_i)$ on the index set gives $\sum_iw_i(1-G_i)\le\liminf_j\sum_iw_i(1-g_j(\theta_i))$; all these series converge absolutely, since $|g_j|\le1$ and $\sum_iw_i=P$. Hence $\sum_iw_iG_i\ge\limsup_j\sum_iw_ig_j(\theta_i)\ge w_0$, by Step~1. If $G_i<w_0/P$ for every $i$, then $\sum_iw_i(w_0/P-G_i)$ is a convergent series of positive terms over a nonempty index set, by (I), so $\sum_iw_iG_i<w_0$, a contradiction. So some atom $\theta=\theta_i$ has $G_i\ge w_0/P$: the lower limit of the mean cosine at $\theta$ along the scales is $-G_i\le-w_0/P$, which is (II). If $t<w_0/P$, then $G_i>t$, so $g_j(\theta)>t$ for infinitely many $j$, with the same $\theta$ for every such $t$.
+
+\emph{Step 3: the constant.} $P\le d-w_0$, and $w_0\mapsto w_0/(d-w_0)$ increases, so by Lemma~\ref{lem:zero} $w_0/P\ge d^2/(d-d^2)=d/(1-d)$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:cprime}}\label{sec:pfcor}
+The corollary follows from Proposition~\ref{prop:c}.
+\begin{proof}
+Choose $k$ with $\sum_{i>k}w_i\le w_0/4$ and put $\varepsilon=w_0/8$. If $\cos(2\pi a\theta_i)\ge0$ for all $i\le k$, then $\Gamma(a)\ge w_0-w_0/4\ge2\varepsilon$, so $a\in F_\varepsilon\cup Z_\varepsilon$.
+\end{proof}
+
+\begin{remark}[exceptions and summands]\label{rem:summands}
+In the proof above, an element of $A$ outside $Z_\varepsilon$ with a nonnegative cosine at each of $\theta_1,\dots,\theta_k$ lies in $F_\varepsilon$ with $\varepsilon=w_0/8$. For such an element $a$, the share of the elements of $A$ up to $N_j$ that have $a$ as the smaller summand of a representation tends to $\gamma(a)/d\ge w_0/(8d)$, and there are at most $8sd/w_0$ such elements (Lemma~\ref{lem:sum}). So, outside a set of density zero, an element that escapes all $k$ atoms can only be a frequent summand in this sense. The converse is not claimed, and nothing is said about the elements of $Z_\varepsilon$ (Question~\ref{q:finite}). For $U(1,2)$ the link is in print as an observation. Ross notes that Steinerberger's exceptions $2,3,47,69$ %
+``were also the $a_i$ that showed up most frequently as summands in our earlier computation'' \cite[\S7.1.2]{Ross}, a computation on the first $10^4$ terms. Gibbs and McCranie, who computed all Ulam numbers up to one trillion, write that the outliers of their middle-third rule %
+``appear very frequently in the sums'', and their table gives $2$, $3$, $47$ and $69$ in $36.9$, $13.7$, $11.7$ and $10.1$ per cent of the sums \cite[p.~4 and Table~2]{GM}. Steinerberger's frequency is not shown to be an atom of $\sigma$ (Question~\ref{q:which}), so the remark does not say why these four terms are exceptions.
+\end{remark}
+
+\subsection{Where the hypotheses are used, and remarks}
+\RS{} is used only in Lemma~\ref{lem:sum}, hence only through $F_\varepsilon$. Scales exist for every infinite set (Lemma~\ref{lem:measure}); \UD{} makes their density $d$ positive. It is used to make $w_0\ge d^2$ positive (so that atoms off zero exist and $t>0$ is possible), to find an element of $A$ outside a set of density zero in (I), in Step~1 through $N_j/A(N_j)\to1/d<\infty$, and in Corollary~\ref{cor:cprime} through $w_0>0$. In Step~1 the scales are used a second time, as the cut of the sum over $a\le N_j$ (Proposition~\ref{prop:c} contains no cut at $N_j$).
+
+\begin{remark}[the constant]\label{rem:constant}
+The bound $d/(1-d)$ in (II) is attained at $d=1/2$ and at $d=1/3$. For the odd numbers, $d=1/2$, $\sigma=\frac14(\delta_0+\delta_{1/2})$, and the mean cosine at $1/2$ is $-1=-d/(1-d)$. For the class $1\bmod3$, $d=1/3$, $\sigma=\frac19(\delta_0+\delta_{1/3}+\delta_{2/3})$, and the mean cosine at both nonzero atoms is $-1/2=-d/(1-d)$. Both sets are sum-free.
+\end{remark}
+
+%
+%
+%
+%
+%
+\begin{remark}[one residue class]\label{rem:oneclass}
+Suppose that all but finitely many elements of $A$ lie in one residue class modulo an integer $q\ge2$. Then, for any scales, $\gamma(h)=0$ for every $h$ that $q$ does not divide: for such $h$ one of $m$ and $m+h$ lies outside that class, among finitely many elements, so the count in the definition of $\gamma(h)$ is bounded. So the translate of $\sigma$ by $1/q$ has the Fourier coefficients $\e(h/q)\gamma(h)=\gamma(h)$, it equals $\sigma$ by the uniqueness in Lemma~\ref{lem:measure}, and $\sigma(\{l/q\})=w_0$ for every integer $l$. Neither \RS{} nor anything after Lemma~\ref{lem:zero} is used; the class $1\bmod3$ above is an instance. For $q=2$: if $A$ has only finitely many even elements and satisfies \UD{}, then, for every choice of scales, $\gamma$ vanishes at every odd lag, $\sigma$ is invariant under the half turn $\theta\mapsto\theta+\frac12$, and $\frac12$ is an atom of mass $w_0\ge d^2$ (Lemma~\ref{lem:zero}) that gives every odd element the cosine $-1$. So $\frac12$ alone serves every element outside the finite set of even ones: the conclusion of Corollary~\ref{cor:cprime} holds with $k=1$, the least possible. $U(2,5)$ is such a set \cite[Theorem~1]{SS}.
+
+Not forced is not absent: other atoms are not forced on such a set (the odd numbers have none), but they may be present. For every real $\theta$, $\sigma(\{\theta\})\ge\limsup_j|N_j^{-1}\sum_{a\in A,\,a\le N_j}\e(a\theta)|^2$; this is \cite[Theorem~4.2]{LS} on $\Z$ with the cutoffs $[1,N_j]$. For an irrational $\eta$, the set of odd $n$ with $n\eta\bmod1\in(\frac13,\frac23)$ contains no sum of two of its elements, its density is $\frac16$, and its mean cosine at $\eta$ tends to $-3\sqrt3/(2\pi)\approx-0.83$; so $\eta$ is an atom by this bound, and it is not a multiple of $\frac12$.
+\end{remark}
+
+\begin{remark}[density alone]\label{rem:random}
+If each positive integer is put in $A$ independently with probability $d$, $0<d\le1$, then almost surely $\gamma(h)=d^2$ for every $h\ne0$: on each class of $m$ modulo $|h|+1$ the products $f(m)f(m+h)$ are independent, and the strong law applies. So $\sigma=d^2\delta_0+(d-d^2)\lambda$ with $\lambda$ the Lebesgue measure, and $\sigma$ has no atom off zero. Also, almost surely all but finitely many elements have more than $s$ representations, for every $s$: an integer $z$ has $\lfloor(z-1)/2\rfloor$ disjoint pairs $x<z-x$, each in $A$ with probability $d^2$, so the probability that at most $s$ of them are is summable in $z$ (Borel--Cantelli). So the conclusion of Theorem~\ref{thm:main} fails, and so does \RS{}.
+\end{remark}
+
+Theorem~\ref{thm:main} does not say that the atom of (II) is unique or irrational, that $\sigma$ does not depend on the scales, or that the density of $A$ exists. It does not treat a number of solutions of $x+y=z$ that is not linear in the scale (\cite[Theorem~5.2]{Ross} allows $N^{2-\epsilon}$ at one scale). In the class, one frequency need not serve in Corollary~\ref{cor:cprime} (Theorem~\ref{thm:onefreq}), and whether the set $\{a\in A:\Gamma(a)\ge2\varepsilon\}$ is finite is Question~\ref{q:finite}.
+
+\section{What is not forced}\label{sec:sharp}
+
+This section shows, with sum-free sets ($s=0$), what Theorem~\ref{thm:main}(II) and Corollary~\ref{cor:cprime} cannot say in general. Section~\ref{sec:onefreq} limits the statement element by element: on its set no single frequency serves and the least $k$ in Corollary~\ref{cor:cprime} is three, so the corollary does not hold with $k=1$ in general (Theorem~\ref{thm:onefreq}). Section~\ref{sec:nobound} shows that for every $K$ the class contains a set that no $K$ atoms serve, and the densities of these sets tend to zero as $K$ grows. Section~\ref{sec:allscales} limits the statement on average: on its set, at every nonzero atom, the mean cosine is positive at infinitely many scales, which depend on the atom, so `infinitely many' in Theorem~\ref{thm:main}(II) cannot become `all large' (Theorem~\ref{thm:scales}).
+
+\subsection{A sum-free set on which no single frequency serves}\label{sec:onefreq}
+The examples of this section go up in dimension. On the circle, the pull-back of Lev's sum-free set along a rotation $n\mapsto n\beta$ with $\beta$ irrational is served by no multiple of $\beta$, but the two frequencies $\beta$ and $3\beta$ serve every element (Remark~\ref{rem:print1}). On $\T^4$, the set of Theorem~\ref{thm:onefreq} below has property (ii): every frequency $\theta$ leaves, for every $\delta>0$, a positive share of the elements $a$ with $a\theta$ within $\delta$ of an integer, which no pull-back of an open sum-free subset of the circle can have (Remark~\ref{rem:print1}). So no single frequency serves it, while three atoms serve every element and no two atoms do (Proposition~\ref{prop:twoatoms}). On $\T^m$, with $m$ large in terms of $K$, no $K$ atoms serve (Section~\ref{sec:nobound}).
+
+Let $\xi=(\xi_1,\dots,\xi_4)$ be real numbers such that $1,\xi_1,\dots,\xi_4$ are linearly independent over $\Q$, and $x(n)=n\xi\bmod\Z^4\in\T^4$. For real $t$ let $\|t\|$ be its distance to the nearest integer, and on $\T^4$ use $\|y\|_\infty=\max_i\|y_i\|$. Let $p_i=e_i/2$ for $i\le4$ (coordinate $i$ equal to $1/2$, the others $0$) and $p_5=(\frac12,\frac12,\frac12,\frac12)$; let $r=1/10$, $B(p)=\{y:\|y-p\|_\infty<r\}$, $U=B(p_1)\cup\dots\cup B(p_5)$ (disjoint), and
+\[
+A=\{n\ge1:\ x(n)\in U\}.
+\]
+
+\begin{theorem}\label{thm:onefreq}
+\begin{itemize}
+\item[(i)] No $a,b\in A$ ($a=b$ allowed) have $a+b\in A$; so $A$ satisfies \RS{} with $s=0$ and $E=\emptyset$. Its density exists and equals $1/125$.
+\item[(ii)] For every real $\theta$ and every $0<\delta\le1/2$,
+\[
+\liminf_{N\to\infty}\frac1N\,\#\{a\in A,\ a\le N:\ \|a\theta\|<\delta\}\ \ge\ r^4\delta=\delta/10^4,
+\]
+so the elements $a$ of $A$ with $\|a\theta\|<\delta$ have lower relative density at least $\delta/80$ in $A$ (the $\liminf$ over $N$ of their proportion among the elements of $A$ up to $N$).
+\item[(iii)] No real $\theta$ has $\cos(2\pi a\theta)<0$ for all $a\in A$ outside a finite set and a set of density zero; so Corollary~\ref{cor:cprime} does not hold with $k=1$ in general.
+\item[(iv)] Every $a\in A$ has $\cos(2\pi a\xi_i)<0$ for some $i\le4$, and $\xi_1,\dots,\xi_4$ are atoms of $\sigma$; so Corollary~\ref{cor:cprime} holds on $A$ with $k=4$ and no exceptional set.
+\end{itemize}
+\end{theorem}
+
+The 2-torsion points $(\frac12\Z)^4/\Z^4$ form a copy of $\F_2^4$, and $\bar P=\{e_1,e_2,e_3,e_4,e_1+e_2+e_3+e_4\}$ is the image of $\{p_1,\dots,p_5\}$. Two facts about $\bar P$ carry the proof: it is sum-free, which gives (i), and every character of $\F_2^4$ is trivial at one of its points, which gives (ii).
+
+\begin{lemma}\label{lem:sumfree}
+$\bar P\cap(\bar P+\bar P)=\emptyset$, with $x+x$ allowed.
+\end{lemma}
+\begin{proof}
+The elements of $\bar P$ have weight $1$ or $4$; a sum $x+x$ has weight $0$, $e_i+e_j$ ($i\ne j$) weight $2$, and $e_i+(e_1+\dots+e_4)$ weight $3$.
+\end{proof}
+
+\begin{lemma}\label{lem:core}
+For every $k\in\Z^4$ some $p\in\{p_1,\dots,p_5\}$ has $k\cdot p\in\Z$.
+\end{lemma}
+\begin{proof}
+$k\cdot p_i=k_i/2$ for $i\le4$, and $k\cdot p_5=(k_1+k_2+k_3+k_4)/2$. If some $k_i$ is even, $p_i$ serves; otherwise $k_1+k_2+k_3+k_4$ is a sum of four odd numbers, hence even, and $p_5$ serves.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onefreq}]
+\emph{(i).} Let $a,b,c=a+b\in A$ with $x(a)\in B(p)$, $x(b)\in B(p')$, $x(c)\in B(p'')$. Since $x(c)=x(a)+x(b)$, $\|p''-(p+p')\|_\infty<3r<1/2$. Distinct 2-torsion points are at distance $1/2$, so $p''=p+p'$, against Lemma~\ref{lem:sumfree}. By Weyl's theorem in dimension four \cite[Ch.~1, Theorem~6.2 and Example~6.1]{KN}, the visits of $x(n)$ to a box have density equal to its volume; the boundary of $U$ is never hit, since a coordinate of $x(n)$ at an end point would make $n\xi_i$ congruent to a multiple of $1/10$, which is impossible for an irrational $\xi_i$ and $n\ge1$. So $A$ has density $\mathrm{vol}(U)=5(2r)^4=1/125$.
+
+\emph{(ii).} Fix $\theta$ and $\delta$. The relations $\Lambda=\{(l,l_5)\in\Z^4\times\Z: l\cdot\xi+l_5\theta\in\Z\}$ form a subgroup of $\Z^5$ that meets $\Z^4\times\{0\}$ only in $0$, by the independence; so the projection $(l,l_5)\mapsto l_5$ is injective on $\Lambda$, its image is $m\Z$ for some $m\ge0$, and $\Lambda=\{0\}$ or $\Lambda=\Z(k,m)$ for some $k\in\Z^4$ ($k=0$ if $\theta$ is rational) and $m\ge1$. Choose $p$ with $k\cdot p\in\Z$ by Lemma~\ref{lem:core} (any $p$ if $\Lambda=\{0\}$), and write $p=(z_1,\dots,z_4)$. For $0<\rho\le1/2$ the tent $\tau_\rho(t)=\max(0,1-\|t\|/\rho)$ on $\T$ has Fourier coefficients $\hat\tau_\rho(n)=\rho\,(\sin(\pi n\rho)/(\pi n\rho))^2\ge0$ (and $\rho$ at $n=0$), which are summable with sum $\tau_\rho(0)=1$. Put
+\[
+F(y,t)=\prod_{i=1}^{4}\tau_r(y_i-z_i)\cdot\tau_\delta(t)\qquad\text{on }\T^5 .
+\]
+Then $0\le F\le1$, and $F(y,t)>0$ only if $y\in B(p)$ and $\|t\|<\delta$; so the count in (ii) is at least $\sum_{n\le N}F(x(n),n\theta)$. Expanding, $F(y,t)=\sum c(l,l_5)\,\e(l\cdot y+l_5t)$ with $c(l,l_5)=\e(-l\cdot p)\prod_i\hat\tau_r(l_i)\,\hat\tau_\delta(l_5)$ and $\sum|c|=1$, and $\e(l\cdot x(n)+l_5n\theta)=\e(n(l\cdot\xi+l_5\theta))$. Each average $N^{-1}\sum_{n\le N}\e(n(l\cdot\xi+l_5\theta))$ tends to $1$ on $\Lambda$ and to $0$ off it, so by dominated convergence $N^{-1}\sum_{n\le N}F(x(n),n\theta)\to\sum_{(l,l_5)\in\Lambda}c(l,l_5)$. If $\Lambda=\{0\}$ this is $c(0,0)=r^4\delta$. If $\Lambda=\Z(k,m)$, its terms sit at $(jk,jm)$, $j\in\Z$, where $\e(-jk\cdot p)=1$; so every term is nonnegative and the sum is at least $r^4\delta$. Since $A(N)/N\to80r^4$, the density of $A$, the lower relative density in (ii) is at least $r^4\delta/(80r^4)=\delta/80$.
+
+\emph{(iii).} Take $\delta=1/4$: if $\|a\theta\|<1/4$ then $\cos(2\pi a\theta)>0$, and by (ii) these $a$ have positive lower density, which a finite set together with a set of density zero cannot contain.
+
+\emph{(iv).} If $x(a)\in B(p_i)$ with $i\le4$, then $a\xi_i\bmod1\in(2/5,3/5)$; if $x(a)\in B(p_5)$, every coordinate is. In both cases a cosine is negative. As in (i), $\gamma(h)=\mathrm{vol}(U\cap(U-x(h)))$, so by Parseval $\sigma=\sum_{l\in\Z^4}|\hat 1_U(l)|^2\,\delta_{l\cdot\xi}$; and $\hat1_U(e_i)=(3-1-1)\,(2r)^3\sin(2\pi r)/\pi\ne0$, where $3-1-1$ sums the signs $\pm1$ of $\e(p\cdot e_i)$ over the five points $p$.
+\end{proof}
+
+\emph{Three atoms already serve $A$.} Every $a\in A$ has a negative cosine at one of $\xi_1$, $\xi_2+\xi_3$, $\xi_4$, and these are atoms of $\sigma$. Indeed, if $x(a)\in B(p_1)\cup B(p_5)$ then $a\xi_1\bmod1\in(2/5,3/5)$, and if $x(a)\in B(p_4)$ then $a\xi_4\bmod1\in(2/5,3/5)$; if $x(a)\in B(p_2)\cup B(p_3)$, then one of $a\xi_2,a\xi_3$ lies within $r$ of $\frac12$ and the other within $r$ of $0$ modulo $1$, so $a(\xi_2+\xi_3)\bmod1\in(3/10,7/10)$; here $2r<1/4$ is used. And $\hat1_U(0,1,1,0)=(1-1-1+1+1)\,(2r)^2(\sin(2\pi r)/\pi)^2\ne0$, where $1-1-1+1+1$ sums the signs of $\e(p\cdot(0,1,1,0))$ over the five points $p$. Two atoms do not serve $A$.
+
+\begin{proposition}\label{prop:twoatoms}
+For all $l,l'\in\Z^4$ the elements $a\in A$ with $\cos(2\pi a\,l\cdot\xi)>0$ and $\cos(2\pi a\,l'\cdot\xi)>0$ have positive lower density. So no two atoms of $\sigma$ serve $A$ outside a finite set and a set of density zero, and on this set the least $k$ in Corollary~\ref{cor:cprime} is three.
+\end{proposition}
+
+\begin{proof}
+Every atom of $\sigma$ is $l\cdot\xi$ modulo $1$ for some $l\in\Z^4$, and $\cos(2\pi a\,l\cdot\xi)=\cos(2\pi\,l\cdot x(a))$. By Weyl's theorem, as in (i), it suffices to find an $i\le5$ and a nonempty open set of points $y\in B(p_i)$ at which $\cos(2\pi\,l\cdot y)>0$ and $\cos(2\pi\,l'\cdot y)>0$. Give the box $B(p_i)$ the \emph{type} $(l\cdot p_i,\,l'\cdot p_i)\bmod1\in\{0,\frac12\}^2$. A box of type $(0,0)$ will do near its centre, so suppose that there is none.
+
+Then the three other types all occur. Box $i\le4$ has type $\frac12(l_i,l'_i)$ and box $5$ has type $\frac12(\sum_il_i,\sum_il'_i)$, all modulo $1$. If one nonzero type $w$ were missing, the boxes $i\le4$ would carry the other two, $u$ and $v$, say $n_u$ and $n_v$ of them with $n_u+n_v=4$. Box $5$ would then have type $n_uu+n_vv$, which is $u$ or $v$ only if exactly one of $n_u,n_v$ is odd. That is impossible, because their sum is even.
+
+Let $\Phi(h)=(l\cdot h,\,l'\cdot h)$ for $h\in\R^4$ and $V=\Phi((-r,r)^4)\subseteq\R^2$, an open convex set containing $0$, and let $C=[-\frac14,\frac14]^2$. The set $V$ is open because $l$ and $l'$ are linearly independent: their reductions modulo $2$ are distinct and nonzero, since the three types occur, and a relation $cl=c'l'$ with coprime integers $c,c'$ would make $l\equiv l'$, $l\equiv0$ or $l'\equiv0$ modulo $2$. Suppose first that $V\not\subseteq C$. The segment from $0$ to a point of $V\setminus C$ crosses the boundary of $C$ at a point $z\in V$, and a disc $D\subseteq V$ about $z$ of radius less than $\frac12$ meets the complement of $C$ in a nonempty open set. At its points $(x_1,x_2)$ off the lines $|x_1|=\frac14$, $|x_2|=\frac14$ we have $|x_1|,|x_2|<\frac34$, so $\|x_1\|>\frac14$ or $\|x_2\|>\frac14$. So on a nonempty open part of it one of the three types $(\frac12,0)$, $(0,\frac12)$, $(\frac12,\frac12)$ makes both cosines positive at $p_i+h$ whenever $\Phi(h)=(x_1,x_2)$: at type $(\frac12,0)$ with $\|x_1\|>\frac14>\|x_2\|$, for instance, they are $-\cos(2\pi x_1)>0$ and $\cos(2\pi x_2)>0$. Suppose next that $V\subseteq C$. Then $r\|l\|_1\le\frac14$ and $r\|l'\|_1\le\frac14$, so $\|l\|_1,\|l'\|_1\le2$ since $3r>\frac14$, and each of $l,l'$ has at most two odd coordinates. No box $i\le4$ has type $(0,0)$, so each coordinate is odd in $l$ or in $l'$. Hence $l$ and $l'$ each have exactly two odd coordinates, on disjoint pairs, and box $5$ has type $(0,0)$, which is a contradiction.
+\end{proof}
+
+The example can also be measured against Theorem~\ref{thm:main}(II). The sum $\xi_1+\dots+\xi_4$ is an atom of $\sigma$, since $\hat1_U(1,1,1,1)=(-4+1)\,(\sin(2\pi r)/\pi)^4\ne0$, the four points $p_i$ with one coordinate $\frac12$ giving the sign $-1$ and $p_5$ the sign $+1$. At it, a member with $x(a)\in B(p_i)$, $i\le4$, has $a(\xi_1+\dots+\xi_4)$ within $4r$ of $\frac12$, and one with $x(a)\in B(p_5)$ within $4r$ of $0$. By Weyl's theorem the mean cosine tends to $\frac{-4+1}{5}\bigl(\sin(2\pi r)/(2\pi r)\bigr)^4=-\frac35\bigl(\sin(\pi/5)/(\pi/5)\bigr)^4\approx-0.4595$, far below the $-1/124=-d/(1-d)$ of (II).
+
+\begin{remark}[what is classical]\label{rem:print1}
+The set $\bar P$ is the set of nonzero zeros of the quadratic form $\sum_{i<j}x_ix_j$ on $\F_2^4$, whose value at a vector of weight $w$ is $\binom w2$ modulo $2$; its polar form has the matrix $J-I$, $J$ the all-ones matrix, and $(J-I)^2=I$ over $\F_2$, so the form is nondegenerate, and a nondegenerate quadric of $\mathrm{PG}(3,2)$ with five points is elliptic (a hyperbolic one has nine): by direct enumeration, the $448$ quadratic forms on $\F_2^4$ with nondegenerate polar form fall into two orbits of $\mathrm{GL}(4,2)$, $168$ forms with five projective zeros and $280$ with nine.
+%
+So $\bar P$ is the elliptic quadric (ovoid) of $\mathrm{PG}(3,2)$, a standard object.
+%
+The pull-back of a sum-free subset of the circle along a rotation is Erd\H{o}s's device \cite[p.~21]{Eberhard}, \cite[\S1.3]{CE}; Theorem~\ref{thm:onefreq} uses it on $\T^4$. On the circle, Lev's sum-free set $(\alpha/2,\alpha)\cup(2\alpha,5\alpha/2)$, with a parameter $2/11<\alpha<1/5$, lies in no set $\{x:\|qx\|\ge\alpha\}$ with $q\ge1$ \cite[pp.~278--279]{Lev}. So its pull-back along $n\mapsto n\beta$, with $\beta$ irrational, is served by no multiple $q\beta$, $q\ge1$, outside a finite set and a set of density zero: the set is open and has a point $x$ with $\|qx\|<\alpha<\frac14$, so it contains an interval on which $\|qx\|<\frac14$, and by Weyl's theorem a positive share of the elements $n$ has $n\beta$ in it, hence $\cos(2\pi nq\beta)>0$. The two frequencies $\beta$ and $3\beta$ serve every element, since $(2\alpha,\frac52\alpha)\subseteq(\frac4{11},\frac12)$ and $3\cdot(\frac\alpha2,\alpha)\subseteq(\frac3{11},\frac35)$ lie in the half-circle $(\frac14,\frac34)$. Property (ii) cannot come from the pull-back of an open sum-free subset $S$ of $\T$: such an $S$ misses an interval about $0$ (if $(x-\eta,x+\eta)\subseteq S$ and $x'\in S$ with $\|x'\|<\eta$, then $x+x'\in S$), so its pull-back along $n\mapsto n\beta$ keeps every element a fixed positive distance from $\Z$ at the frequency $\beta$.
+\end{remark}
+
+\subsection{No bound on the number of atoms}\label{sec:nobound}
+In dimension four the fifth box is what gives property (ii). In higher dimension the dimension alone defeats any fixed number of atoms. For $m\ge1$ let $\xi\in\R^m$ with $1,\xi_1,\dots,\xi_m$ linearly independent over $\Q$, let $x(n)=n\xi\bmod\Z^m$, $p_i=e_i/2$ for $i\le m$, $r=1/10$ and $B(p)=\{y:\|y-p\|_\infty<r\}$ as before, and
+\[
+A_m=\{n\ge1:\ x(n)\in B(p_1)\cup\dots\cup B(p_m)\}.
+\]
+
+\begin{proposition}\label{prop:nobound}
+\begin{itemize}
+\item[(i)] No $a,b\in A_m$ ($a=b$ allowed) have $a+b\in A_m$, and $A_m$ has density $m/5^m$.
+\item[(ii)] Let $K\ge1$ and $m\ge6\cdot12^K+1$. For all $l_1,\dots,l_K\in\Z^m$ the elements $a\in A_m$ with $\cos(2\pi a\,l_j\cdot\xi)>0$ for every $j\le K$ have positive lower density. So no $K$ atoms of $\sigma$ serve $A_m$ outside a finite set and a set of density zero.
+\item[(iii)] For $m\ge5$ the $\lceil m/2\rceil$ atoms $\xi_1+\xi_2,\ \xi_3+\xi_4,\dots$, with $\xi_m$ alone if $m$ is odd, serve every element of $A_m$.
+\end{itemize}
+\end{proposition}
+
+For a single atom the reason is short. If an atom $l\cdot\xi$ served $A_m$, every coordinate of $l$ would be odd: at the centre of $B(p_i)$ the cosine is $\cos(\pi l_i)$, which is $1$ when $l_i$ is even, and it stays positive on an open set about the centre, which by Weyl's theorem carries a positive density of $A_m$. Then $\|l\|_1\ge m$, so for $m\ge3$ the values of $l\cdot d$ with $d\in(-r,r)^m$ fill an interval containing $(-\frac3{10},\frac3{10})$, and where $\frac14<l\cdot d<\frac3{10}$ the cosine at $p_i+d$ is $-\cos(2\pi\,l\cdot d)>0$. So for $m\ge3$ no single atom serves $A_m$, while for $m=2$ the atom $\xi_1+\xi_2$ does. For $K\ge2$ several atoms $l\cdot\xi$ with large $\|l\|_1$ can share the work inside one box, and the proof uses the pigeonhole principle instead.
+
+\begin{proof}
+(i) As in Theorem~\ref{thm:onefreq}(i): if $a$, $b$ and $a+b$ lie in $A_m$, with $x(a)\in B(p)$, $x(b)\in B(p')$ and $x(a+b)\in B(p'')$, then $\|p''-(p+p')\|_\infty<3r<\frac12$, so $p''=p+p'$. But $p+p'$ is $0$ or has two coordinates equal to $\frac12$. The boxes are disjoint, and Weyl's theorem gives the density $m(2r)^m=m/5^m$.
+
+(ii) Let $L_c\in\Z^K$ be the $c$-th column of the matrix with rows $l_1,\dots,l_K$. There are $12^K$ classes modulo $12$ and $m\ge6\cdot12^K+1$ columns, so seven columns $L_i,L_{c_1},\dots,L_{c_6}$ are congruent modulo $12$. Since $\frac1{12}<r$, the point $y=p_i+\frac1{12}(e_{c_1}+\dots+e_{c_6})$ lies in the open box $B(p_i)$. Write $l_{j,c_n}=l_{j,i}+12w_{j,n}$ with $w_{j,n}\in\Z$. Then
+\[
+l_j\cdot y=\tfrac12\,l_{j,i}+\tfrac1{12}\sum_{n=1}^{6}l_{j,c_n}=l_{j,i}+\sum_{n=1}^{6}w_{j,n}\in\Z,
+\]
+so all $K$ cosines equal $1$ at $y$. They are therefore positive on an open box about $y$ inside $B(p_i)$, and Weyl's theorem gives the positive density.
+
+(iii) In $B(p_i)$ the frequency that contains $\xi_i$ has phase within $2r<\frac14$ of $\frac12$, so its cosine is negative. For $l=e_1+e_2$ the signs $\e(l\cdot p)$ over the $m$ centres sum to $m-4\ne0$, and for $l=e_m$ to $m-2\ne0$, so these frequencies are atoms, as in Theorem~\ref{thm:onefreq}(iv).
+\end{proof}
+
+So on $A_m$ the least $k$ in Corollary~\ref{cor:cprime} lies between $K+1$ and $\lceil m/2\rceil$ when $m\ge6\cdot12^K+1$, and over the class of Theorem~\ref{thm:main} it is not bounded.
+
+\subsection{`Infinitely many scales' cannot in general be `all large scales'}\label{sec:allscales}
+The idea is that the two-point correlations of a residue class are those of each of its translates. So $\sigma$ does not see which class is in use, while the mean cosine at an atom $k/q$ follows the phase $\e(kr/q)$ of the class $r$ in use. Switching among sum-free translates chosen so that every nontrivial character has a positive real part at one of them keeps $\sigma$ fixed and makes the mean cosine positive at infinitely many scales at every nonzero atom.
+
+Let $q=100$ and $R=\{10,\dots,18\}\cup\{39,\dots,47\}\subseteq\Z/q$.
+
+\begin{lemma}\label{lem:R}
+(i) $(r+r')\bmod q\notin R$ for all $r,r'\in R$, $r=r'$ included. (ii) For every $k\in\{1,\dots,99\}$ some $r\in R$ has $\cos(2\pi kr/q)>0$; indeed $\min_k\max_{r\in R}\cos(2\pi kr/q)=\cos(2\pi\cdot17/100)$, attained at $k=3$ and $k=97$.
+\end{lemma}
+\begin{proof}
+(i) As integers, $R+R\subseteq[20,36]\cup[49,65]\cup[78,94]$, which misses $R$ and needs no reduction. (ii) is a finite check over the $99$ values of $k$, done in integers: $\cos(2\pi kr/q)>0$ if and only if $kr\bmod q$ lies in $[0,25)\cup(75,100)$, at circular distance less than $q/4$ from $0$. For $k=3$ the classes $39,40,41$ give $17,20,23$, and the other classes give values from $26$ to $54$.
+\end{proof}
+
+Let $(r_j)_{j\ge1}$ be a sequence in $R$ in which every element of $R$ occurs infinitely often, let $1\le B_1<B_2<\cdots$ be integers with $B_{j+1}/B_j\to\infty$, and put
+\[
+A=\bigcup_{j\ge1}\{n\in[B_j,B_{j+1}):\ n\equiv r_j\pmod q\},\qquad M_N(\theta)=\frac1{A(N)}\sum_{a\in A,\ a\le N}\cos(2\pi a\theta).
+\]
+
+\begin{theorem}\label{thm:scales}
+\begin{itemize}
+\item[(a)] No $x,y,z\in A$ satisfy $x+y=z$ ($x=y$ allowed). The density of $A$ exists and equals $1/100$; for every $h$ the limit $\gamma(h)$ exists over all $N$ and equals $[q\mid h]/q$; so $\sigma=q^{-2}\sum_{k=0}^{q-1}\delta_{k/q}$, $w_0=d^2$, $P=d-d^2$ and $w_0/P=1/99=d/(1-d)$.
+\item[(b)] For every atom $k/q\ne0$, $M_N(k/q)\ge\cos(2\pi\cdot17/100)-o(1)$ at the infinitely many scales $N=B_{j+1}-1$ at which $r_j$ is a class $r$ that maximises $\cos(2\pi kr/q)$.
+\item[(c)] For every $\theta$ with $q\theta\notin\Z$, $M_N(\theta)\to0$.
+\end{itemize}
+Consequently, with the scales $N_j=j$, for every $t>0$ and every $\theta\ne0$ the inequality\\ $\sum_{a\in A,\,a\le N}\cos(2\pi a\theta)\le-tA(N)$ fails for infinitely many $N$: in (II), `infinitely many $j$' cannot be replaced by `all large $j$'.
+\end{theorem}
+
+\begin{proof}
+Let $J(N)=\#\{j:B_j\le N\}$; since $B_{j+1}\ge2B_j$ for large $j$, $J(N)=O(\log N)$. (a) A solution of $x+y=z$ would give one in $R$ modulo $q$, against Lemma~\ref{lem:R}(i). Each block contributes its length divided by $q$, up to $1$, so $|A(N)-(N-B_1+1)/q|\le J(N)$ for $N\ge B_1-1$. Let $h\ge1$ and $1\le m\le N$ with $m\in A$. If $m+h$ lies in the block of $m$, then $m+h\in A$ if and only if $q\mid h$. Otherwise $m<B_i\le m+h$ for some $i$, so $m\in[B_i-h,B_i)$ with $B_i\le N+h$ (here $m\le N$ is used); this happens for at most $hJ(N+h)=o(N)$ values of $m$. So $\#\{1\le m\le N:\ m\in A,\ m+h\in A\}$ is $A(N)+o(N)$ if $q\mid h$ and $o(N)$ otherwise, and $\gamma(h)=[q\mid h]/q$, the limit over all $N$. At $h=0$ the count is $A(N)$, and for $h<0$ it differs from the count at $-h$ by at most $|h|$ (the proof of Lemma~\ref{lem:measure}), so $\gamma(h)=\gamma(-h)$. This gives $\gamma$, and $\sigma$ by uniqueness. (b) For $j$ so large that $A(B_j-1)>0$, let $N=B_{j+1}-1$ and $f_j=A(B_j-1)/A(N)$; since $B_j/B_{j+1}\to0$, $f_j\to0$. Every element of block $j$ has cosine $\cos(2\pi kr_j/q)$ at $k/q$, so $M_N(k/q)=(1-f_j)\cos(2\pi kr_j/q)+f_jM_{B_j-1}(k/q)$, and the classes recur; Lemma~\ref{lem:R}(ii) gives the constant. (c) Block $j$ contributes to $\sum_{a\le N}\e(a\theta)$ a geometric sum of ratio $\e(q\theta)\ne1$, of modulus at most $1/|\sin(\pi q\theta)|$; so the whole sum is $O(J(N))=o(A(N))$. For the consequence, use (b) at the atoms and (c) elsewhere.
+\end{proof}
+
+On this set, at a frequency that is not an atom the mean cosine tends to zero (part~(c)), so (II), for its thresholds $0<t<w_0/P$, says nothing there.
+
+\begin{remark}[when all large scales do hold]\label{rem:converge}
+Suppose that $m_i=\lim_jM_{N_j}(\theta_i)$ exists at every atom $\theta_i\ne0$, where $M_N(\theta)=A(N)^{-1}\sum_{a\in A,\,a\le N}\cos(2\pi a\theta)$ for $A(N)>0$, as in Theorem~\ref{thm:scales} but for the set $A$ of Theorem~\ref{thm:main}, so that $M_{N_j}=-g_j$ in Step~2. Then Step~1 and dominated convergence give $\sum_iw_im_i\le-w_0$, so some $m_i\le-w_0/P$, and at that atom the inequality of (II) holds, for every $t<w_0/P$, at all large $j$. This covers the eventually periodic sets that satisfy the hypotheses of Theorem~\ref{thm:main}.
+\end{remark}
+
+\section{Computations on Ulam sequences with odd initial terms}\label{sec:family}
+
+On the forty-eight Ulam sequences $U(a,b)$ with $a$ and $b$ odd and coprime and $9\le a<b\le30$, computed up to $10^8$, every member except four in all has a negative cosine at one of two spectral lines of its sequence; this can be reproduced from the digits printed in Table~\ref{tab:pairs} (Section~\ref{sec:twolines}). On each sequence the two lines lie one near a fraction $k/a$ and the other near a fraction $k'/b$, with frequencies $\alpha$ and $\beta$; they are measured lines, not atoms shown to exist. The results of this section are numerical, and none of them is proved. They show what the element-by-element statement of Section~\ref{sec:result} looks like on computed Ulam sequences. A second, independently written program gives the same terms up to $3\cdot10^7$.
+
+Two measured findings are the point of the section; Section~\ref{sec:twolines} states them with their fits, and Section~\ref{sec:method} defines the terms. First, with one pair $\alpha,\beta$ fitted once per sequence on its members in $[10^5,10^8)$, exactly four of the about $183$ million members below $10^8$ of the forty-eight sequences have a non-negative cosine at both lines. Second, on eleven of the forty-eight, under each of three fits, the share of the members with a non-negative cosine at the better of the two lines falls, if at all, by less than a tenth per decade from $10^5$ to $10^8$ (at two standard errors); on these, of the two measured lines, the first finding needs both on this range.
+
+The family comes from an earlier survey, up to $10^5$, of the $489$ pairs of coprime initial terms with $a<b\le40$. In it, let $\theta\in(0,1/2]$ be the frequency of the highest peak of $|\sum_n\e(\theta n)|$, the sum over the members $n\le10^5$, outside its main lobe at $0$. Among the $489$, the $99$ sequences in which no period up to $2.5\cdot10^4$ is detected on $[5\cdot10^4,10^5]$, $\theta\ne1/2$, and at least $98.5$ per cent of the members up to $10^5$ have $\theta n\bmod1$ in the middle third $(1/3,2/3)$ all have $a\le7$. For $284$ of the $489$ the peak is at $\theta=1/2$, where the middle third holds exactly the odd members; each of these has one even initial term.
+
+\subsection{How the lines were measured}\label{sec:method}
+On a decade $[10^u,10^{u+1})$, of length $W$ and with $K$ members $n$, the \emph{amplitude} at a frequency $\theta$ is $|\sum_n w_n\e(\theta n)|/\sum_n w_n$, with the weights $w_n$ of a Hann window on the decade; here $\e(x)=\exp(2\pi ix)$ as in Section~\ref{sec:result}, and frequencies are in cycles, while those quoted in Section~\ref{sec:signal} are angles. A \emph{line} is a peak of the amplitude, at a frequency in $[0.004,1/2]$, whose value is at least $\max(0.05,4\sqrt{\ln L/K})$, where $L=2^{\lceil\log_2W\rceil+1}$ is the length of the zero-padded transform. Lines are recorded from the strongest down, and a peak within $6/W$ of a stronger recorded line is not counted: it is that line's shoulder. On $[10^5,10^6)$ this threshold is at least three times the highest such peak of random sets of the same density, each integer included independently (four densities, three random draws each). Every decade with $u=5,6,7$ has more than $2\cdot10^4$ members, which puts the threshold below $0.15$, the floor of the scan in Section~\ref{sec:census}.
+
+On the decade $[10^6,10^7)$, with the Hann window above, take the strongest line and the strongest line that is not a harmonic of it, that is, not within $3/W$ of one of its multiples of order at most $20$. On each of the forty-eight sequences every line lies within $3/W$ of an integer combination of the two, with coefficients at most $13$ in absolute value; the bound $13$ is reached, on $U(9,23)$, $U(17,25)$ and $U(17,29)$.
+
+The frequencies $\alpha$ and $\beta$ of the two lines are fitted in three ways: (1) in each decade, $u=5,6,7$, as the maximisers near the two lines of $|K^{-1}\sum_n\e(\theta n)|$, without the window; (2) once, in the same way, on all the members in $[10^5,10^8)$; (3) in each decade, as the maximisers of the windowed amplitude. The census of Section~\ref{sec:census} uses fit (1).
+
+A member $n$ is on the \emph{wrong side} of a line $\theta$ if $\cos(2\pi\theta n)\ge0$, that is, if $\theta n\bmod1$ lies outside the half-circle $(1/4,3/4)$. The \emph{better line} of a decade is the one of $\alpha,\beta$ with the smaller share of members on the wrong side. Under each fit, this share puts each sequence in one of four \emph{kinds}, as follows. The decades $[10^u,10^{u+1})$, $u=5,6,7$, are cut at $(10^u+10^{u+1})/2$ into six halves. In each half, $\ell=\ln((v+\frac12)/K)$, where $v$ of its $K$ members are on the wrong side of the decade's better line, and $x$ is $\log_{10}$ of the half's geometric midpoint. The straight line $\ell=c+\lambda x$ is fitted by least squares to the six points; $e^\lambda$ is the factor per decade, and $\mathrm{SE}$ is the standard error of $\lambda$ from the six residuals, with four degrees of freedom. We use $\lambda\pm2\,\mathrm{SE}$ as a descriptive rule; no noise model is assumed. A sequence with no member on the wrong side of the better line in $[10^7,10^8)$ is \emph{zero}. Otherwise it is \emph{steady} if $e^{\lambda-2\mathrm{SE}}>0.9$ (the share falls, if at all, by less than a tenth per decade at two standard errors), \emph{falling} if $e^{\lambda+2\mathrm{SE}}<0.8$, and \emph{undecided} otherwise. A change is \emph{detectable} if the interval from $e^{\lambda-2\mathrm{SE}}$ to $e^{\lambda+2\mathrm{SE}}$ excludes $1$.
+
+\subsection{The two lines}\label{sec:twolines}
+Write $\phi$ for the stronger of the two lines of a sequence between $10^7$ and $10^8$ and $\psi$ for the other. On each of the forty-eight sequences they have no common fundamental frequency detected through harmonic order $12$, in this sense: for integers $1\le q_1,q_2\le12$, no $f$ for which $q_1f$ is exactly congruent modulo $1$ to $\pm\phi$ has $q_2f$ within $3q_2/W$ of $\pm\psi$ (the tolerance grows with $q_2$ because $q_2$ multiplies an error in $f$). Fit one pair $\alpha,\beta$ of their frequencies once per sequence, on all the members in $[10^5,10^8)$ (fit (2) of Section~\ref{sec:method}). Then exactly four of the about $183$ million members below $10^8$ of the forty-eight sequences are on the wrong side of both lines: $1470$ in $U(11,13)$, $2409$ in $U(11,21)$, $2849$ in $U(11,25)$ and $3794$ in $U(13,21)$. The forty-eight pairs are in Table~\ref{tab:pairs}; recomputed from the digits printed there, the members on the wrong side of both lines are the same four. The two lines are near mirrors: on all forty-eight sequences $|\alpha+\beta-\tfrac12|$ lies between $0.0970/(ab)$ and $0.1142/(ab)$. That only four members are on the wrong side of both lines is not a consequence of this: with an exact mirror, $\beta=\frac12-\alpha$, every odd integer would have a negative cosine at one of the two lines, barring a cosine equal to $0$, and $2\,272\,011$ even members would have none, against the four observed.
+
+On eleven of the forty-eight sequences, under each of three fits of $\alpha$ and $\beta$, the share on the wrong side of the better line is \emph{steady} from $10^5$ to $10^8$. On fourteen, under each fit, the sequence is \emph{zero}: it has no member on the wrong side of the better line in $[10^7,10^8)$. On each of the others, under at least one fit, the share falls faster or the range cannot tell how fast.
+
+Below $10^8$, then, every member of the forty-eight sequences outside a set of four has a negative cosine at one of the two fixed frequencies of its sequence, which is a finite analogue of Corollary~\ref{cor:cprime} with $k=2$; here $\alpha$ and $\beta$ are measured lines, not atoms shown to exist. Theorem~\ref{thm:onefreq} shows that the class of Theorem~\ref{thm:main} contains a set on which no single frequency serves; whether any Ulam sequence is such a set is not decided here.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Five of the forty-eight sequences (Section~\ref{sec:twolines}): the kind is read from $[10^5,10^8)$ under fit (1), every other number on $[10^5,10^6)$; the share at the better line is in bold.}\label{tab:five}
+\begin{tabular}{@{}llllcccccl@{}}
+\toprule
+start & kind & $\alpha$ & $\beta$ & $k/a$ & $k'/b$ & $ab(\alpha-\frac ka)$ & $ab(\beta-\frac{k'}b)$ & share at $\alpha$, at $\beta$ & \\
+\midrule
+$U(9,11)$ & zero & $0.2242683604$ & $0.2746417800$ & $2/9$ & $3/11$ & $+0.2026$ & $+0.1895$ & $0.3122$, $\mathbf{0.0000}$ & $^{*}$ \\
+$U(9,17)$ & steady & $0.4430263888$ & $0.0576337023$ & $4/9$ & $1/17$ & $-0.2170$ & $-0.1820$ & $\mathbf{0.0219}$, $0.0629$ & \\
+$U(9,19)$ & steady & $0.4457264045$ & $0.0536629743$ & $4/9$ & $1/19$ & $+0.2192$ & $+0.1764$ & $0.0472$, $\mathbf{0.0135}$ & \\
+$U(9,23)$ & undecided & $0.1100509855$ & $0.3904575605$ & $1/9$ & $9/23$ & $-0.2194$ & $-0.1753$ & $\mathbf{0.0070}$, $0.1060$ & \\
+$U(9,25)$ & falling & $0.2212340152$ & $0.2792184859$ & $2/9$ & $7/25$ & $-0.2223$ & $-0.1758$ & $\mathbf{0.0013}$, $0.0918$ & \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.95\textwidth}{\footnotesize $^{*}$ The line of $U(9,11)$ near $2/9$ is weak (normalised exponential sum $|S|=|K^{-1}\sum_n\e(\alpha n)|\approx0.29$ on this decade, without a window).}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The pairs $\alpha,\beta$ of fit (2) of Section~\ref{sec:method}, fitted once on all the members in $[10^5,10^8)$ of each of the forty-eight sequences and rounded to twelve decimals; $\alpha$ is the line near a fraction $k/a$ and $\beta$ the line near a fraction $k'/b$.}\label{tab:pairs}
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+start & $\alpha$ & $\beta$ & start & $\alpha$ & $\beta$ \\
+\midrule
+$U(9,11)$ & $0.224268348583$ & $0.274641778083$ & $U(15,17)$ & $0.265882684312$ & $0.234535265612$ \\
+$U(9,13)$ & $0.112877158426$ & $0.386181347978$ & $U(15,19)$ & $0.132623635971$ & $0.367748750508$ \\
+$U(9,17)$ & $0.443026389125$ & $0.057633704561$ & $U(15,23)$ & $0.066072128134$ & $0.434232791525$ \\
+$U(9,19)$ & $0.445726402071$ & $0.053662969884$ & $U(15,29)$ & $0.466185996148$ & $0.034054806346$ \\
+$U(9,23)$ & $0.110050976689$ & $0.390457559262$ & $U(17,19)$ & $0.235901786382$ & $0.263754607789$ \\
+$U(9,25)$ & $0.221234014349$ & $0.279218481884$ & $U(17,21)$ & $0.118206261947$ & $0.381486796119$ \\
+$U(9,29)$ & $0.223082515770$ & $0.276531618285$ & $U(17,23)$ & $0.412279782267$ & $0.087439675881$ \\
+$U(11,13)$ & $0.271275729659$ & $0.229402687633$ & $U(17,25)$ & $0.059297795208$ & $0.440442659053$ \\
+$U(11,15)$ & $0.364904942195$ & $0.134492560730$ & $U(17,27)$ & $0.352498121309$ & $0.147740364146$ \\
+$U(11,17)$ & $0.089788889428$ & $0.410762356919$ & $U(17,29)$ & $0.293704128386$ & $0.206519850249$ \\
+$U(11,19)$ & $0.182840184985$ & $0.316689253921$ & $U(19,21)$ & $0.262665085062$ & $0.237615158930$ \\
+$U(11,21)$ & $0.453622954318$ & $0.046827670867$ & $U(19,23)$ & $0.368874441701$ & $0.130870985186$ \\
+$U(11,23)$ & $0.455407862179$ & $0.044199637069$ & $U(19,25)$ & $0.420633674796$ & $0.079600517105$ \\
+$U(11,25)$ & $0.181031594776$ & $0.319340625030$ & $U(19,27)$ & $0.315398851463$ & $0.184818396804$ \\
+$U(11,27)$ & $0.091646989763$ & $0.408011850937$ & $U(19,29)$ & $0.052265635923$ & $0.447936237545$ \\
+$U(11,29)$ & $0.362951793733$ & $0.137375316184$ & $U(21,23)$ & $0.238498293491$ & $0.261266073457$ \\
+$U(13,15)$ & $0.231814470029$ & $0.267670636082$ & $U(21,25)$ & $0.380578197576$ & $0.119636430232$ \\
+$U(13,17)$ & $0.383704602631$ & $0.116772448351$ & $U(21,29)$ & $0.190150163980$ & $0.310033479467$ \\
+$U(13,19)$ & $0.077759024598$ & $0.421816195136$ & $U(23,25)$ & $0.260530959661$ & $0.239665085095$ \\
+$U(13,21)$ & $0.308443875261$ & $0.191156960861$ & $U(23,27)$ & $0.130118857330$ & $0.370060878101$ \\
+$U(13,23)$ & $0.153148317324$ & $0.347205976072$ & $U(23,29)$ & $0.086661427481$ & $0.413506567209$ \\
+$U(13,25)$ & $0.460896800811$ & $0.039438301744$ & $U(25,27)$ & $0.240288463379$ & $0.259545997715$ \\
+$U(13,27)$ & $0.462140311629$ & $0.037561283328$ & $U(25,29)$ & $0.120270264790$ & $0.379575334262$ \\
+$U(13,29)$ & $0.154406952938$ & $0.345303405906$ & $U(27,29)$ & $0.259011688179$ & $0.241134093698$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{figs/fig_torus.pdf}
+\caption{The points $(\alpha n,\beta n)\bmod1$, with both coordinates taken in $[-\frac12,\frac12)$, for the $35\,740$ members $n$ of $U(9,17)$ in $[10^5,10^6)$, at the frequencies $\alpha$ and $\beta$ of Table~\ref{tab:five}. Inside the square both cosines are nonnegative, and no member falls in it. The strips $|\alpha n|\le\frac14$ and $|\beta n|\le\frac14$ hold the shares $0.0219$ and $0.0629$ of the table, computed, as there, at the unrounded maximisers.}\label{fig:torus}
+\end{figure}
+
+Table~\ref{tab:five} shows five of the forty-eight sequences, and Figure~\ref{fig:torus} plots the two phases against each other for one of them. The five are the two smallest steady ones in the order of $(a,b)$, and the smallest of each other kind; the kind is the one defined in Section~\ref{sec:method}, from $[10^5,10^8)$, under fit (1), as in the census of Section~\ref{sec:census}. Every other number in the table is recomputed from the definitions on $n<10^6$ (about a minute's computation) and read on the decade $[10^5,10^6)$, not on $[10^7,10^8)$. There $\alpha$ and $\beta$ are the maximisers near the two lines of $|K^{-1}\sum_n\e(\theta n)|$, located to within $10^{-14}$ by bisection on the sign of its derivative; fit (1) locates them instead by four rounds of a $41$-point grid search, the first over $\pm2/W$ about a starting value at the line and each $8$ times finer, so to a grid step of $1/(5120W)$, and fit (2) proceeds in the same way. The share at a line is the share of the decade's members on its wrong side, counted exactly at the maximiser before it is rounded to the digits printed (the smallest distance from a member's phase $\theta n\bmod1$ to $\frac14$ or $\frac34$ is about $3.1\cdot10^{-7}$, against at most $10^{-8}$ by which the bracket of $10^{-14}$ can move a phase for $n<10^6$). The lines lie near fractions $k/a$ and $k'/b$; the columns $ab(\alpha-\frac ka)$ and $ab(\beta-\frac{k'}b)$ give the offsets in units of $1/(ab)$.
+
+Between $10^4$ and $10^8$ no member is on the wrong side of both lines, where independent wrong sides would give $\sum Kp_\alpha p_\beta\approx60\,000$. The sum is over the decades $[10^u,10^{u+1})$, $4\le u\le7$, of the forty-eight sequences; $K$ is the number of members in a decade, and $p_\alpha$ and $p_\beta$ are its shares on the wrong side of each line. From $10^5$ to $10^8$ every member has a cosine at most $-0.36$ at one of the two lines. With $\beta$ moved off its line to $\beta+0.1234567$, about half of the members on the wrong side of $\alpha$ are on the wrong side of both.
+
+\subsection{The better line alone}\label{sec:census}
+The \emph{dense cells} of the joint distribution on the torus are the squares of a $120\times120$ grid on $\T^2$ that hold at least the uniform share of the points $(\alpha n,\beta n)\bmod1$ of the members between $10^7$ and $10^8$, at that decade's fit. With $\alpha$ and $\beta$ fitted in each decade (fit (1) of Section~\ref{sec:method}), the \emph{census}, the count of the forty-eight sequences by kind, is as follows.
+
+%
+On fourteen of these forty-eight sequences the share of members on the wrong side of the better line falls, if at all, by less than a tenth per decade from $10^5$ to $10^8$, at two standard errors; on fourteen others it is exactly nought between $10^7$ and $10^8$, and on the remaining twenty it falls faster or the range cannot tell how fast. On the five of the fourteen with the largest share, a scan of every spectral peak of amplitude at least $0.15$, of the combinations $k_1\cdot\alpha+k_2\cdot\beta$ of the two lines with $|k_1|$, $|k_2|\le12$, and of $201$ frequencies within $2/W$ of each finds its least share at one of the two lines; there $2.2$--$3.2$ per cent of the members between $10^7$ and $10^8$ stay on the wrong side, with no detectable change from $10^5$ to $10^8$. These members sit just past the edge of the half-circle, at a median distance of $0.010$--$0.013$ cycles; $85$--$94$ per cent of them lie inside the dense cells of the joint distribution on the torus, against $98$--$99$ per cent of all members.
+%
+These counts depend on how the two frequencies are fitted. With one pair fitted once on $[10^5,10^8)$, sixteen sequences are steady; with the windowed amplitude maximised on each decade, fourteen, not the same fourteen. Eleven are steady under all three fits, and the fourteen zero sequences are the same under each. The share is this sensitive because an error $\delta$ in a frequency moves the phase of a member $n$ by $\delta n$, about $\delta W$ cycles at the end of a decade of length $W$. Between $10^6$ and $10^7$ the largest differences between the three fits, over the forty-eight sequences, give $\delta W$ from $0.022$ to $0.046$ cycles. This is at least the median distance past the edge of the half-circle of the members on the wrong side there, on the two sequences where it was measured in that decade: $0.008$ cycles on $U(27,29)$ and $0.012$ on $U(21,23)$.
+
+Two controls check the scan above. On the set of Theorem~\ref{thm:onefreq} with $\xi$ the fractional parts of $\sqrt2,\sqrt3,\sqrt5,\sqrt7$, between $10^7$ and $10^8$, the scan finds no frequency with a share on the wrong side below $0.203$. Theorem~\ref{thm:onefreq}(ii) with $\delta=1/4$ gives at least $1/320$ in the limit, since a member $a$ with $\|a\theta\|<1/4$ ($\|\cdot\|$ the distance to the nearest integer) is on the wrong side. On $U(3,13)$, whose peaks of amplitude at least $0.15$ between $10^7$ and $10^8$ are multiples of one line, the scan finds there a frequency with no member on the wrong side.
+
+\subsection{Comparison with the literature}\label{sec:lit}
+For initial terms other than $1,2$, Sheydvasser writes that %
+``Numerical evidence suggests that for Ulam sequences $U(a,b)$ that are not eventually periodic, similar behavior occurs'' \cite[\S1]{Sh}. Gibbs conjectured for every Ulam sequence that %
+``there is a natural wavelength $\lambda\ge2\in\R$ such that if $r_n$ is the residual of $a_n$ mod $\lambda$ in the interval $[0,\lambda)$ then for any $\varepsilon>0$ there are only a finite number of elements in the Ulam sequence such that'' $r_n<\lambda/3-\varepsilon$ or $r_n>2\lambda/3+\varepsilon$ \cite[p.~1]{Gibbs}. A member on the wrong side of a line $\theta$ has its residual modulo $\lambda=1/\theta$ outside $(\lambda/4,3\lambda/4)$, so it is an exception in Gibbs's sense for every $\varepsilon<\lambda/12$. On the computed range, therefore, the eleven sequences that are steady under each fit (Section~\ref{sec:twolines}) have exceptions in this sense at both wavelengths $1/\alpha$ and $1/\beta$ of their two lines, with $\alpha$ and $\beta$ of fit (2) when the wavelengths are held fixed across the decades; at the better line the share of the counted subset, the members on its wrong side, is steady. The conjecture asks only that some wavelength have finitely many exceptions, and finite data cannot refute it.
+
+Ross asks %
+``Are there other nonzero Fourier coefficients not in $\alpha\Z$?'' \cite[Question~3.7]{Ross}. He reports for $U(1,3)$, $U(1,4)$, $U(1,9)$ and $U(2,3)$ %
+``some values that we cannot account for by multiples of the corresponding $\alpha$'' in their spectra \cite[\S5.2.1]{Ross}, and constructs a sum-free set with %
+``nonzero Fourier coefficients on $\alpha\Z$ and on $\beta\Z$'' \cite[\S5.2.1]{Ross}. He asks whether the values he observes represent another component of the spectrum \cite[\S5.2.1]{Ross}; on the forty-eight sequences here the second line is present between $10^7$ and $10^8$ on every one. For $U(1,3)$, $U(2,3)$ and $U(1,9)$, Funayama finds no peak outside the multiples of one frequency up to $2^{24}$. He matches several of Ross's values to a multiple of that frequency plus a rational one \cite[\S4.1]{Fun2}. For nine of the forty-eight sequences, all with $b\le20$, he finds that at his estimated frequency the terms of a late range do not fit in any half-turn \cite[\S4.2]{Fun1}. For $U(3,n)$ Ross remarks that the wavelengths %
+``look like they might alternate around and converge to some value close to 3'' \cite[p.~45]{Ross}, that is, the frequencies lie near $1/3$. His online notes suggest an angle $2\pi k/m$, a frequency $k/m$ in cycles, from a preference for two classes $r,s$ modulo $m$, with %
+``\texttt{k = 1/(s-r) mod m}'' \cite{RossN}.
+
+\FloatBarrier
+\section{Questions}\label{sec:questions}
+
+Theorem~\ref{thm:main} is conditional on \UD{}. The note does not answer the following questions.
+
+\begin{question}\label{q:density}
+Does $U(1,2)$ have positive upper density? Section~\ref{sec:signal} quotes positive density as open; for upper density we know of no proof.
+\end{question}
+By Corollary~\ref{cor:ulam}, an Ulam sequence in which no real $\theta\notin\Z$ has a negative lower limit of the mean cosine has upper density zero. Among sets with \textup{(R$_0$)} the converse fails: the odd squares form a sum-free set of density zero, with mean cosine $-1$ at $\theta=1/2$.
+
+\begin{question}\label{q:allscales}
+For $U(1,2)$, is there a fixed $\theta\ne0$ and a $t>0$ such that the mean cosine at $\theta$ is at most $-t$ at all large $N$?
+\end{question}
+Theorem~\ref{thm:main} gives infinitely many such $N$ if the upper density is positive. Theorem~\ref{thm:scales} shows that its hypotheses do not force all large $N$. Remark~\ref{rem:converge} gives all large scales of the chosen sequence when the mean cosines at the atoms converge; for a regular Ulam sequence all $N$ together form a sequence of scales, and they do.
+
+\begin{question}\label{q:which}
+For $U(1,2)$, if its upper density is positive: is Steinerberger's frequency, the angle $\alpha$ of Section~\ref{sec:signal} divided by $2\pi$, an atom of $\sigma$ for some, or for every, choice of scales; is it an atom at which (II) holds for every $t<w_0/P$; is every atom an integer multiple of it modulo $1$; and is it the limit of the maximising phases of \cite{Ch2}?
+\end{question}
+For $U(1,2)$, under the assumptions recalled in Section~\ref{sec:prior}, including that the terms outside the middle third have density zero, \cite[Theorem~2 and Remark~4]{Fun2} gives yes to the first and third parts. Funayama asks a related question for the numbers of an explicit interval of length $2^{-64}$ around the numerical value of Steinerberger's frequency \cite[Question~9.1]{Fun16}.
+
+\begin{question}\label{q:howmany}
+For an Ulam sequence of positive upper density, what is the least $k$ in Corollary~\ref{cor:cprime}?
+\end{question}
+For $U(1,2)$, in Steinerberger's computation, one frequency serves all but four of the first $10^7$ terms. For the forty-eight sequences of Section~\ref{sec:family}, two measured lines serve every member below $10^8$ except four, and on eleven of them, under each of three fits, the better line alone leaves a steady share (Sections~\ref{sec:census} and~\ref{sec:method}). We do not know whether either line is an atom of $\sigma$; Ross asks whether there are nonzero Fourier coefficients outside $\alpha\Z$ \cite[Question~3.7]{Ross}. On the set of Theorem~\ref{thm:onefreq} the least $k$ is three (Proposition~\ref{prop:twoatoms}), and for every $K$ the class contains a set that no $K$ atoms serve, and the densities of these sets tend to zero as $K$ grows (Proposition~\ref{prop:nobound}). An Ulam sequence of positive upper density with only finitely many even terms has $k=1$ for every choice of scales: $\frac12$ is an atom of $\sigma$, and every odd term has cosine $-1$ there (Remark~\ref{rem:oneclass}). Is there an Ulam sequence $U(a,b)$ of positive upper density on which the least $k$ is larger than two, the number of its initial terms (the two lines of Section~\ref{sec:family} lie near fractions with denominators $a$ and $b$)?
+
+\begin{question}\label{q:finite}
+Under \RS{} and \UD{}, and for any scales, is $\{a\in A:\Gamma(a)\ge2\varepsilon\}$ finite for every $\varepsilon>0$? A positive answer would make the exceptional set of Corollary~\ref{cor:cprime} finite.
+\end{question}
+If $\sigma$ has no continuous part, then $\gamma_c=0$, the set $Z_\varepsilon$ of Proposition~\ref{prop:c} is empty, and the set is contained in the finite set $F_\varepsilon$ (empty when $s=0$). So the answer is yes for the sets of Theorems~\ref{thm:onefreq} and~\ref{thm:scales}, and an example with a negative answer would need a continuous part: for all but finitely many of the infinitely many elements in question, $\gamma(a)<\varepsilon$ and hence $\gamma_c(a)<-\varepsilon$.
+
+\section*{Use of AI tools}
+The results, proofs, programs and text of this note were produced by Anthropic's Claude models (Opus and Fable, 2026 versions) under my direction. The work began from my idea that the scarcity of sums in Ulam's rule should constrain every Ulam sequence in one common way, whatever its first terms; Theorem~\ref{thm:main} is one such constraint, under its density hypothesis. I chose this result for a note, decided which results to pursue and in what order, asked the question that Propositions~\ref{prop:twoatoms} and~\ref{prop:nobound} answer, agreed the central claims and their limits before the final text was written, required that the work be checked, and edited the drafts. The question that Theorem~\ref{thm:scales} answers was first raised in a review by OpenAI's Astra~6.2, which I brought in. Like the writing, the checking was done by models. The proofs of Theorems~\ref{thm:main}--\ref{thm:scales} as printed here were read step by step by a separate model session that had not written them; it found an error planted in its copy, its corrections are made, and the passages changed afterwards were read again. The longer versions of the proofs of Theorems~\ref{thm:main}--\ref{thm:scales} and of Propositions~\ref{prop:twoatoms} and~\ref{prop:nobound}, which the printed proofs condense, were read in the same way. The numbers of Section~\ref{sec:family} and of the figures are computations, described there. I take full responsibility for the content of this note. No AI tool is an author.
+
+\bibliographystyle{amsplain}
+{\small
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\begin{thebibliography}{99}
+
+\bibitem{Agama}
+T.~Agama, \emph{Ulam numbers have zero density}, arXiv:2007.02697, version~12 (2026).
+
+\bibitem{BHK}
+V.~Bergelson, B.~Host, and B.~Kra, \emph{Multiple recurrence and nilsequences} (with an appendix by I.~Ruzsa), Invent. Math. \textbf{160} (2005), 261--303.
+
+\bibitem{CE}
+P.~J. Cameron and P.~Erd\H{o}s, \emph{Notes on sum-free and related sets}, Combin. Probab. Comput. \textbf{8} (1999), 95--107.
+
+\bibitem{Ch1}
+P.~Chojecki, \emph{Hidden signal in the Ulam sequence explained}, preprint, ulam.ai, 20 January 2026.
+
+\bibitem{Ch2}
+\bysame, \emph{A toral packet for the Ulam sequence $U(1,2)$: sum-free cores, phase laws, and spectral trapping}, preprint, ulam.ai, 20 March 2026.
+
+\bibitem{ClSt}
+F.~Cl\'ement and S.~Steinerberger, \emph{Small gaps in the Ulam sequence}, C. R. Math. Acad. Sci. Paris \textbf{363} (2025), 941--949; arXiv:2501.16285.
+
+\bibitem{DL}
+J.-M. Deshouillers and V.~F. Lev, \emph{A refined bound for sum-free sets in groups of prime order}, Bull. London Math. Soc. \textbf{40} (2008), no.~5, 863--875; cited here from arXiv:0705.4536, version~1.
+
+\bibitem{Eberhard}
+S.~Eberhard, \emph{F{\o}lner sequences and sum-free sets}, Bull. London Math. Soc. \textbf{47} (2015), 21--28.
+
+\bibitem{Finch1991}
+S.~R. Finch, \emph{Conjectures about $s$-additive sequences}, Fibonacci Quart. \textbf{29} (1991), 209--214.
+
+\bibitem{Fun1}
+S.~Funayama, \emph{A criterion for sign alternation along parent chains in Ulam sequences}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.23864663}.
+
+\bibitem{Fun2}
+\bysame, \emph{Diffraction of the Ulam sequence: covariances and outliers}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.23864874}.
+
+\bibitem{Fun12}
+\bysame, \emph{An Ulam-type sequence with a quadratic irrational frequency and exactly 21 outliers}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24475235}.
+
+\bibitem{Fun15}
+\bysame, \emph{Irregular $(1,2)$-additive sequences with bounded differences}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24475487}.
+
+\bibitem{Fun16}
+\bysame, \emph{The frequency of the Ulam sequence and arc crystals from its initial terms}, preprint, version~2, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24523301}.
+
+\bibitem{Gibbs}
+P.~Gibbs, \emph{A conjecture for Ulam sequences}, viXra:1508.0045, version~2 (2015).
+
+\bibitem{GM}
+P.~Gibbs and J.~McCranie, \emph{The Ulam numbers up to one trillion}, viXra:1711.0134, version~2 (2017).
+
+\bibitem{GR}
+B.~Green and I.~Z. Ruzsa, \emph{Sum-free sets in abelian groups}, Israel J. Math. \textbf{147} (2005), 157--188; cited here from arXiv:math/0307142, version~4.
+
+\bibitem{Griesmer}
+J.~T. Griesmer, \emph{Recurrence, rigidity, and popular differences}, Ergodic Theory Dynam. Systems \textbf{39} (2019), 1299--1316.
+
+\bibitem{HKSS}
+J.~Hinman, B.~Kuca, A.~Schlesinger, and A.~Sheydvasser, \emph{Rigidity of Ulam sets and sequences}, Involve \textbf{12} (2019), no.~3, 521--539; the cited bounds also appear, as Corollary~4.2 and Theorem~4.3, in the authors' preprint \emph{The unreasonable rigidity of Ulam sets}, arXiv:1711.00145, version~1 (2017).
+
+\bibitem{Kr}
+N.~Kravitz, \emph{The Ulam sequence grows subexponentially}, arXiv:2611.17584, version~1 (2026).
+
+\bibitem{KN}
+L.~Kuipers and H.~Niederreiter, \emph{Uniform distribution of sequences}, Wiley, New York, 1974.
+
+\bibitem{LS}
+D.~Lenz and N.~Strungaru, \emph{Eberlein convolution as an inner product and quantitative Bombieri--Taylor results}, arXiv:2609.19501, version~1 (2026).
+
+\bibitem{Lev}
+V.~F. Lev, \emph{On sum-free subsets of the torus group}, Funct. Approx. Comment. Math. \textbf{37} (2007), no.~2, 277--283.
+
+\bibitem{Queneau1972}
+R.~Queneau, \emph{Sur les suites $s$-additives}, J. Combin. Theory Ser. A \textbf{12} (1972), 31--71.
+
+\bibitem{Ross}
+D.~Ross, \emph{The Ulam sequence and related phenomena}, PhD thesis, University of Wisconsin--Madison, 2016.
+
+\bibitem{RossN}
+\bysame, \emph{wip-ulam}, online notes and code (README), GitHub repository \url{daniel3735928559/wip-ulam}.
+
+\bibitem{SS}
+J.~Schmerl and E.~Spiegel, \emph{The regularity of some $1$-additive sequences}, J. Combin. Theory Ser. A \textbf{66} (1994), 172--175.
+
+\bibitem{Sh}
+A.~Sheydvasser, \emph{The Ulam sequence of linear integer polynomials}, J. Integer Seq. \textbf{24} (2021), Article 21.10.8.
+
+\bibitem{St}
+S.~Steinerberger, \emph{A hidden signal in the Ulam sequence}, Experimental Mathematics \textbf{26} (2017), no.~4, 460--467; cited here from arXiv:1507.00267, version~6.
+
+\bibitem{Ulam1964}
+S.~M. Ulam, \emph{Problems in modern mathematics}, Science Editions, Wiley, New York, 1964.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,175 @@
+
+== 1. Theorem 2: the ovoid set (xi = frac sqrt 2, 3, 5, 7; r = 1/10)
+PASS T2.exact   l.256  exact-digit membership = float membership on [1, 2e6] (15979 elements; least float distance to a box edge 2.90e-07)
+PASS T2.i       l.226  no a, b in A, a, b <= 1e6 (a = b allowed) with a + b in A: 31892091 pairs checked, witness None
+PASS T2.dens    l.226  A(N)/N at N = 1e+05: 0.008050 (1/125 = 0.008)
+PASS T2.dens    l.226  A(N)/N at N = 1e+06: 0.007986 (1/125 = 0.008)
+PASS T2.dens    l.226  A(N)/N at N = 1e+07: 0.007997 (1/125 = 0.008)
+PASS T2.vol     l.256  vol(U) = 5(2r)^4 = 1/125; distinct half-points at sup-distance 1/2 > 2r, so the boxes are disjoint
+PASS T2.ii      l.227  share with ||a theta|| < delta is >= delta/80 at all 10 thetas x 5 deltas on A cap [1, 1e7]; least ratio 68.95 (theta xi1+..+xi4, delta 0.25)
+PASS T2.iii     l.232  least share with cos(2 pi a theta) > 0 over the ten thetas: 0.2155 >= 1/320
+PASS T2.iv      l.233  every one of the 79970 elements a <= 1e7 has cos(2 pi a xi_i) < 0 for some i <= 4
+PASS T2.iv-k    l.233  control: with three frequencies xi_1..xi_3 the cover fails (15974 elements uncovered) -- k = 4 is not void
+PASS T2.hat     l.266  sum over the five points of e(-e_i.p) = 1 = 3-1-1; hat 1_U(e_i) = 0.0014968 != 0
+PASS T2.atom    l.233  (1/N) sum_(a<=1e7) e(-a xi_1) = +0.0014938-1.2e-06i vs 0.0014968: xi_1 carries an atom of mass |.|^2 = 2.240e-06
+PASS T2.atom    l.233  (1/N) sum_(a<=1e7) e(-a xi_2) = +0.0014913+3.1e-07i vs 0.0014968: xi_2 carries an atom of mass |.|^2 = 2.240e-06
+PASS T2.atom    l.233  (1/N) sum_(a<=1e7) e(-a xi_3) = +0.0015068-6.3e-06i vs 0.0014968: xi_3 carries an atom of mass |.|^2 = 2.240e-06
+PASS T2.atom    l.233  (1/N) sum_(a<=1e7) e(-a xi_4) = +0.0015026-3.5e-07i vs 0.0014968: xi_4 carries an atom of mass |.|^2 = 2.240e-06
+PASS T2.gamma   l.266  gamma(6837) counted on [1, 1e7]: 0.005856; vol(U cap (U - x(h))) = 0.005860
+PASS T2.gamma   l.266  gamma(9722) counted on [1, 1e7]: 0.005207; vol(U cap (U - x(h))) = 0.005212
+PASS T2.gamma   l.266  gamma(17660) counted on [1, 1e7]: 0.004642; vol(U cap (U - x(h))) = 0.004647
+PASS T2.gamma   l.266  gamma(2885) counted on [1, 1e7]: 0.004468; vol(U cap (U - x(h))) = 0.004473
+PASS T2.gamma   l.266  gamma(10823) counted on [1, 1e7]: 0.004221; vol(U cap (U - x(h))) = 0.004220
+PASS T2.gamma   l.266  gamma(16559) counted on [1, 1e7]: 0.004079; vol(U cap (U - x(h))) = 0.004083
+PASS T2.gamma   l.266  gamma(1) counted on [1, 1e7]: 0.000000; vol(U cap (U - x(h))) = 0.000000
+PASS T2.gamma   l.266  gamma(7) counted on [1, 1e7]: 0.000127; vol(U cap (U - x(h))) = 0.000129
+PASS T2.gamma   l.266  gamma(10) counted on [1, 1e7]: 0.000024; vol(U cap (U - x(h))) = 0.000023
+PASS T2.gamma   l.266  gamma(997) counted on [1, 1e7]: 0.000000; vol(U cap (U - x(h))) = 0.000000
+PASS T2.sum0    l.149  Lemma sum, s = 0: #{m <= N : m, m + a in A} = 0 exactly for the first 300 elements a (N ~ 1e7)
+PASS T2.mcos    l.269  mean cosine at xi_1+..+xi_4 on A cap [1, 1e7]: -0.46003; the limit -0.459522 prints -0.4595
+PASS T2.124     l.269  d/(1-d) = 1/124 at d = 1/125
+PASS L3.1       l.240  P-bar cap (P-bar + P-bar) empty in F_2^4, x + x included (all 25 ordered pairs)
+PASS L3.2       l.247  for every k in Z^4 (16 classes mod 2) some p_i has k.p_i in Z
+PASS R3.3cap    l.272  [mine] P-bar is a 5-cap of PG(3,2) (no three collinear), complete (the other 10 points all lie on secants), no 4 coplanar (a frame)
+PASS T2.tent    l.258  tent tau_rho: hat tau(n) = rho (sin(pi n rho)/(pi n rho))^2 by quadrature, rho in {0.1, 0.25, 0.5}, n = 0..5
+PASS S4.gex1    l.325  [mine] wrong-side share at xi_1+..+xi_4 on A cap [1, 1e7]: 0.2155; its limit (4/5)P(|S|>=1/4)+(1/5)P(|S|<=1/4) = 0.2158; consistent with the scan minimum 0.203 and above 1/320
+
+== 2. Lemma R and Theorem 3 (q = 100)
+PASS LR.i       l.279  (r + r') mod 100 not in R for all 324 ordered pairs (r = r' included); R+R in [20,36] u [49,65] u [78,94], max 94 < 100
+PASS LR.ii      l.279  every k = 1..99 has a class with cos > 0 (integer test and float test agree); min_k max_r = 0.4817536741 = cos(2 pi 17/100), attained at k = [3, 97]
+PASS LR.k3      l.282  k = 3: classes 39, 40, 41 give 17, 20, 23; the others give 26..54
+PASS T3.a-sf    l.292  built set (6 blocks, classes [10, 39, 18, 47, 39, 10]): no x + y = z (x = y allowed) with x, y <= 1e5 (500500 pairs)
+PASS T3.a-dens  l.300  |A(N) - (N - B_1 + 1)/q| <= J(N) at every block end; A(N)/N at N = 2e8 - 1: 0.010000
+PASS T3.a-gam   l.292  gamma(h) counted on [1, 5e6] for h = 0..199 against [q|h]/q: max deviation 5.98e-07
+PASS T3.a-sig   l.292  atoms from the counted gamma: sigma(k/q) in [1.000e-04, 1.000e-04] (q^-2 = 1e-4); w0 = 1.000e-04 = d^2, P = 0.00990 = d - d^2 = 0.00990, w0/P = 0.01010 vs 1/99 = 0.01010
+PASS T3.b       l.293  M_N(k/q) = (1-f_j)cos(2 pi k r_j/q) + f_j M_(B_j - 1)(k/q) exactly, and M_N >= cos(2 pi 17/100) - 2 f_j > 0: k=3 N=B_3-1: M=0.4818, f_j=0.000; k=3 N=B_6-1: M=0.4419, f_j=0.030; k=97 N=B_3-1: M=0.4818, f_j=0.000; k=97 N=B_6-1: M=0.4419, f_j=0.030; k=1 N=B_7-1: M=0.7694, f_j=0.025; k=50 N=B_4-1: M=0.9200, f_j=0.040; k=50 N=B_7-1: M=0.9500, f_j=0.025
+PASS T3.c       l.294  each block's sum of e(a theta) has modulus <= 1/|sin(pi q theta)|, and at N = 2e8 - 1: sqrt2-1: |M| = 1.4e-07 <= J/(A(N)|sin|) = 3.1e-06; 1/200: |M| = 3.0e-17 <= J/(A(N)|sin|) = 3.0e-06; 1/101: |M| = 6.1e-06 <= J/(A(N)|sin|) = 9.6e-05; 0.0101: |M| = 1.2e-05 <= J/(A(N)|sin|) = 9.6e-05; 0.3712: |M| = 8.6e-07 <= J/(A(N)|sin|) = 8.1e-06
+PASS T1.q100    l.82   Theorem 1 (II) on the q = 100 build: at the atom 1/2, M_N <= -0.8595 <= -0.99 w0/P = -0.0100 at 21 heights (the ends of odd-class blocks)
+PASS T3.b-all   l.293  exact counts, 44 blocks (B_(j+1) = (j+10) B_j, classes cycling through R): at every atom k/100, k = 1..99, M_N(k/q) > 0 at >= 2 heights each; least such M_N = 0.4092 (c* = 0.4818)
+
+== 3. Theorem 1, Lemma sum, Remark the constant -- on test sets
+PASS T1.const-odd l.207  d = 0.5000; w0 = 0.25000 (d^2 = 0.25000), P = 0.25000; best atom 1/2: limit mean cosine -1.0000 <= -w0/P = -1.0000 <= -d/(1-d) = -1.0000
+PASS R2.7.odd   l.207  sum-free on [1, 3000]; gamma counted = [q|h]/q; sigma = (1/4) sum of 2 atoms; mean cos at the atoms = -1.0000 = -d/(1-d)
+PASS T1.const-1mod3 l.207  d = 0.3333; w0 = 0.11111 (d^2 = 0.11111), P = 0.22222; best atom 2/3: limit mean cosine -0.5000 <= -w0/P = -0.5000 <= -d/(1-d) = -0.5000
+PASS R2.7.1mod3 l.207  sum-free on [1, 3000]; gamma counted = [q|h]/q; sigma = (1/9) sum of 3 atoms; mean cos at the atoms = -0.5000 = -d/(1-d)
+PASS T1.per-1,4mod5 l.81   d = 0.4000; w0 = 0.16000 (d^2 = 0.16000), P = 0.24000; best atom 2/5: limit mean cosine -0.8090 <= -w0/P = -0.6667 <= -d/(1-d) = -0.6667
+PASS T1.per-Rmod100 l.81   d = 0.1800; w0 = 0.03240 (d^2 = 0.03240), P = 0.14760; best atom 97/100: limit mean cosine -0.4982 <= -w0/P = -0.2195 <= -d/(1-d) = -0.2195
+PASS RS.2+odd   l.67   (R_s) with s = 1, E = [] on z <= 200000: max reps off E = 1
+PASS LS.2+odd   l.154  finite inequality M = 200: 99901 <= s A(M+N) + c(M) = 100201; sum gamma(a) = gamma(2) = 0.5000 = s d (equality corner)
+PASS T1.2+odd   l.81   d = 0.5000; w0 = 0.25000 (d^2 = 0.25000), P = 0.25000; best atom 1/2: limit mean cosine -1.0000 <= -w0/P = -1.0000 <= -d/(1-d) = -1.0000
+PASS RS.dbl     l.67   (R_s) with s = 0, E = [] on z <= 200000: max reps off E = 0
+PASS LS.dbl     l.154  a set with doubles (2 = 1+1, 4 = 2+2), s = 0: finite inequality 2 <= 2 (all of it c(M) = 2); gamma(a) = 0 in the limit
+PASS T1.U(2,5)  l.81   d = 0.2540; w0 = 0.06450 (d^2 = 0.06450), P = 0.18947; best atom 63/126: limit mean cosine -1.0000 <= -w0/P = -0.3404 <= -d/(1-d) = -0.3404
+PASS T1.U25rec  l.81   U(2,5): differences periodic with period 32, fundamental 126, 32 residues; w0 = 256.000000/3969, P = 752.000000/3969 (the record's R8902: 126, 32, 256/3969, 752/3969)
+PASS T1.U25-N   l.84   (II) along N on U(2,5) at the atom 63/126, t = 0.99 w0/P = 0.3370: mean cosine -0.9844 at N = 1e+03, -0.9984 at N = 1e+04, -0.9998 at N = 1e+05, -1.0000 at N = 4e+05
+PASS RS.U(2,5)  l.67   (R_s) with s = 1, E = [2, 5] on z <= 400000: max reps off E = 1
+PASS LS.U(2,5)  l.156  finite inequality M = 300: 101342 <= 101575; sum_(a<=300) gamma(a) = 0.25418 vs s d = 0.25397 (equality: every odd member has exactly one of a - 2, a - 12 in A)
+PASS RS.U(3,5)  l.67   (R_s) with s = 1, E = [3, 5] on z <= 400000: max reps off E = 1
+PASS LS.U(3,5)  l.156  finite inequality M = 400: 43942 <= 45234; sum_(a<=400) C_N(a) = 0.11024 <= s A(N)/N = 0.11291
+PASS RS.2add    l.67   (R_s) with s = 2, E = [1, 2, 3, 4] on z <= 100000: max reps off E = 2
+PASS LS.2add    l.156  2-additive base (1,2,3,4): finite inequality M = 300: 8830 <= 11108
+PASS LS.odd     l.149  odd numbers, s = 0: sum_(a<=200) #{m <= N : m, m+a odd} = 0 = gamma(a)
+PASS T1.cont    l.81   random half of the odds (seed 7): d = 0.2499; Wiener averages (H = 2000): atom at 0 0.0625, at 1/2 0.0625, elsewhere <= 3.2e-05; continuous mass 0.1250 (1/8); (I) P = w0 = d^2; mean cos at 1/2 = -1.0 <= -w0/P
+PASS T1.TM      l.313  [record R8902's set] odd n with Thue-Morse bit 0: d = 1/4; gamma(2^k), k = 1..10: 0.0833..0.0834 = 1/8 - 1/24, so gamma_c(2^k) = -1/24 (a continuous part; A is odd so Gamma = 0 on A)
+
+== 4. The rule paraphrase (Section 1.2)
+PASS RULE.gen   l.70   start [9, 11], s = 1: the vectorised generator equals the brute-force generator term by term on n <= 3000 (272 terms)
+PASS RULE.gen   l.70   start [3, 5], s = 1: the vectorised generator equals the brute-force generator term by term on n <= 3000 (369 terms)
+PASS RULE.gen   l.70   start [2, 5], s = 1: the vectorised generator equals the brute-force generator term by term on n <= 3000 (767 terms)
+PASS RULE.gen   l.70   start [1, 2, 3, 4], s = 2: the vectorised generator equals the brute-force generator term by term on n <= 3000 (295 terms)
+PASS RULE.finch l.70   2-additive base (1,2,3,4): the first 19 terms equal Finch 1991's printed list (p. 209)
+PASS RULE.Rs    l.70   start [3, 5], s = 1, 33850 terms <= 300000: every term after the start has EXACTLY s representations as a sum of two distinct members of the whole computed set (so (R_s) with E = the start)
+PASS RULE.Rs    l.70   start [1, 2, 3, 4], s = 2, 5440 terms <= 100000: every term after the start has EXACTLY s representations as a sum of two distinct members of the whole computed set (so (R_s) with E = the start)
+PASS RULE.Rs    l.70   start [1, 2, 3, 4, 5, 6], s = 3, 1967 terms <= 30000: every term after the start has EXACTLY s representations as a sum of two distinct members of the whole computed set (so (R_s) with E = the start)
+
+== 5. Remark 2.9: a random set of density d
+PASS R2.9.gam   l.211  gamma(h), h = 1..20, within 5 SE (5.6e-04) of d^2 = 0.09: range 0.0889..0.0902
+PASS R2.9.atom  l.211  no Fourier coefficient off zero above noise: max |hat 1_A(k/N)| = 3.2e-03 (noise scale N^-1/2 = 2.0e-03)
+PASS R2.9.Rs    l.211  share of elements in [N/2, N] with more than s representations: {1: 1.0, 5: 1.0, 50: 1.0} -- (R_s) fails
+
+== 6. Remark 3.3: Lev's set (alpha/2, alpha) u (2 alpha, 5 alpha/2), 2/11 < alpha < 1/5
+PASS LEV        l.272  on 41 values of alpha in (2/11, 1/5): sum-free, and for every q = 1..39 some x in the set has ||qx|| < alpha (not inside {||qx|| >= alpha}; q > 2/alpha is forced by the interval length)
+
+== 7. Section 4: the forty-eight, the record, Table 1
+PASS S4.48      l.317  a, b odd and coprime, 9 <= a < b <= 30: 48 pairs
+PASS S4.48rec   l.317  RESULT_A8063 section 2 lists exactly these 48 starts
+PASS S4.class   l.322  classes {'SLOW': 16, 'ZERO': 14, 'STEADY': 14, 'FALLING': 4}: 14 steady, 14 zero, 20 = 16 + 4 others
+PASS S4.order   l.319  a8063_run.py decides ZERO before FALLING and STEADY; 14 of the 14 zero sequences ALSO meet the printed falling test (rho + 2 SE < 0.8) -- the note does not state the order
+PASS S4.lines   l.317  table48.tsv at [1e7, 1e8): the 48 starts, two lines each (|S| > 0.25), common_fundamental None in all 48
+PASS S4.decades l.317  lines fitted per decade: ['[1e+05,1e+06)', '[1e+06,1e+07)', '[1e+07,1e+08)']
+PASS S4.ugen    l.317  runs/A8046/ugen_compare.out: 48 of the 48 IDENTICAL to the main generator on [0, 3e7]
+PASS TAB.rows   l.339  5 rows parsed from note.tex Table 1
+PASS TAB.kind   l.339  U(9,11) kind zero = class ZERO
+PASS TAB.kind   l.339  U(9,17) kind steady = class STEADY
+PASS TAB.kind   l.339  U(9,19) kind steady = class STEADY
+PASS TAB.kind   l.339  U(9,23) kind undecided = class SLOW
+PASS TAB.kind   l.339  U(9,25) kind falling = class FALLING
+PASS TAB.select l.334  the caption's rule (two smallest steady, smallest of each other kind) picks [(9, 11), (9, 17), (9, 19), (9, 23), (9, 25)]
+PASS TAB.U(9,11) l.339  K = 70977; alpha 0.2242683604 (table 0.2242683604), beta 0.2746417800 (table 0.27464178); shares 0.3122, 0.0000 (table 0.3122, 0.0000); ab-dist +0.2026, +0.1895; |S| 0.293, 0.857; bold on the smaller
+PASS TAB.foot   l.348  U(9,11) line near 2/9: plain |K^-1 sum e(alpha n)| = 0.2931 ~ 0.29; its Hann-window height = 0.2885 (the note defines peak heights with the Hann window and does not define |S|)
+PASS TAB.U(9,17) l.339  K = 35740; alpha 0.4430263888 (table 0.4430263888), beta 0.0576337023 (table 0.0576337023); shares 0.0219, 0.0629 (table 0.0219, 0.0629); ab-dist -0.2170, -0.1820; |S| 0.665, 0.625; bold on the smaller
+PASS TAB.U(9,19) l.339  K = 34696; alpha 0.4457264045 (table 0.4457264045), beta 0.0536629743 (table 0.0536629743); shares 0.0472, 0.0135 (table 0.0472, 0.0135); ab-dist +0.2192, +0.1764; |S| 0.584, 0.695; bold on the smaller
+PASS TAB.U(9,23) l.339  K = 36011; alpha 0.1100509855 (table 0.1100509855), beta 0.3904575605 (table 0.3904575605); shares 0.0070, 0.1060 (table 0.0070, 0.1060); ab-dist -0.2194, -0.1753; |S| 0.688, 0.565; bold on the smaller
+PASS TAB.U(9,25) l.339  K = 36718; alpha 0.2212340152 (table 0.2212340152), beta 0.2792184859 (table 0.2792184859); shares 0.0013, 0.0918 (table 0.0013, 0.0918); ab-dist -0.2223, -0.1758; |S| 0.727, 0.583; bold on the smaller
+
+== 8. The existing checks, rerun
+PASS Q.quotes   l.56   check_quotes.py: exit 0 (must be 0); last line: 20 quotations, 0 failures
+PASS Q.quotesRED l.56   check_quotes.py --red: exit 1 (must be 1); last line: 20 quotations, 1 failures (RED run)
+PASS C.census   l.322  check_census.py: exit 0 (must be 0); last line: CENSUS SENTENCE VERBATIM (182 words); the fall stated in full at exactly 3 places, each co
+PASS C.table    l.339  check_table.py: exit 0 (must be 0); last line: ALL PASS
+PASS C.sentence l.322  check_sentence.py: exit 0 (must be 0); last line: RANGE: the sentence's 'from 10^5 to 10^8' matches D6 – D8 of the seal
+PASS F.S4       l.325  check_s4.py: exit 0 (must be 0); last line: 0 failures
+PASS F.S4red    l.325  check_s4.py --red: exit 0 (must be 0); last line: 1 failures (RED: the planted count must fail)
+PASS F.steep    l.336  steepness.py: exit 0 (must be 0); last line: 0 failures []
+PASS F.steepred l.336  steepness.py --red: exit 0 (must be 0); last line: 2 failures ['U(27,29) steepness', 'U(21,23) steepness'] (RED: steepness must fail)
+PASS C.tablePRE l.339  check_table.py: exit 1 (must be 1); last line: 4 FAIL
+PASS C.tableRED l.339  check_table.py --red: exit 1 (must be 1); last line: 1 FAIL
+PASS C.precise  l.339  table_precise.py: exit 0 (must be 0); last line: ALL PASS; 36 s
+PASS C.preciseRED l.339  table_precise.py --red: exit 1 (must be 1); last line: 31 s
+FAIL F.W2       l.323  w2_generation.py: exit 5 (must be 0); last line: W2 GATE VOID: compared 0 of 48 starts (stored entry outputs missing — is the LaCie mounted
+FAIL F.W2red    l.323  w2_generation.py --red: exit 5 (must be 0); last line: W2 GATE VOID: compared 0 of 48 starts (stored entry outputs missing — is the LaCie mounted
+PASS C.figs     l.61   check_figs.py: exit 0 (must be 0); last line: ALL PASS
+PASS C.figsRED  l.61   check_figs.py --red: exit 1 (must be 1); last line: 1 FAIL: A.random.P = the report, by both routes
+PASS C.figcap   l.61   check_fig_captions.py: exit 0 (must be 0); last line: ALL PASS
+PASS C.figcapRED l.61   check_fig_captions.py --red: exit 1 (must be 1); last line: 2 FAIL
+
+== 9. The outside read AS-240: its FALSE items, and the new numbers of Section 4
+PASS A.F1       l.48   alternating blocks: (R_1) with E empty on z <= 3e5 (max 1 representations); #{m <= N: m, m+1 in A}/N = 0.1802 at an active block end, 0.0219 at an inactive one -- two subsequential densities, so the text says "along the heights"
+PASS A.F1red    l.48   RED: the same text assertion on note_v10_preAstra.tex FAILS, as it must
+PASS A.W1       l.48   lines f = 1/169 and 13f at W = 9e7: the order-12 test finds [None, None] (none), order 13 finds (13, 1); every site of "no common fundamental frequency" now says "detected through harmonic order 12" (the list in 1.4, and Section 4 twice; the abstract no longer names it; the last paragraph of 1.4 says "two such lines")
+PASS A.W1red    l.48   RED: the same text assertion on note_v10_preAstra.tex FAILS, as it must
+PASS A.F3       l.296  B_1 = 1, B_2 = 11, classes 10, 11: m = 11 and m - 1 = 10 lie in A in different blocks, and [B_i - h, B_i) is empty for h = -1; at h = 100 a 300-block build has 299 members m with m + h not in A, against h J(N + h) = 200 at N = B_2 - 1: the bound needs m <= N
+PASS A.F3red    l.296  RED: the same text assertion on note_v10_preAstra.tex FAILS, as it must
+PASS A.F4       l.209  class 1 mod 3: three atoms (0, 1/3, 2/3), mean cosine [1.0, -0.5, -0.5] -- -1/2 only at the nonzero ones; Theorem 3: a positive class at every k = 1..99, and at k = 0 the cosine is 1 at every height; Theorem 1 (II) holds for every t < w0/P, so "t positive" is narrowed to 0 < t < w0/P
+PASS A.F4red    l.209  RED: the same text assertion on note_v10_preAstra.tex FAILS, as it must
+PASS A.S5       l.286  the ordinary-residue reading of "within q/4 of 0" disagrees with cos > 0 at k = [4, 97, 99]; the strict circular one at none; at circular distance exactly 25 (k = 5, r = 15) the cosine is 0
+PASS A.S5red    l.286  RED: the same text assertion on note_v10_preAstra.tex FAILS, as it must
+PASS A.U1b      l.321  table48: 144 decades of the 48; least K 20723 > 2e4 (U(27,29) [1e+05,1e+06)); largest line threshold 0.1060 < 0.15
+PASS A.U1a      l.321  lines at frequencies in [0.004, 1/2] (flib FMIN); the null: Bernoulli sets of the same density, 4 densities x 3 seeds on [1e5, 1e6) (noise.py, log_noise.txt, 12 runs); 4 sqrt(ln L/K) / highest null peak >= 3.10 >= 3
+PASS A.S6a      l.321  the per-decade fit: window.zoom, 4 rounds of a 41-point grid over +-2/W shrinking by 8: last step 2 (2/(8^3 W))/40 = 1/5120/W, 2.2e-10 at W = 9e5
+PASS A.U4e      l.338  largest |delta f| W per pair of the three fits and decade: 0.0079 .. 0.0746; median overshoot on [1e6, 1e7) (steepness.py, rerun): {'27,29': 0.0081, '21,23': 0.0118}
+PASS A.W1e      l.321  the coefficient bound 13 is needed exactly on [(9, 23), (17, 25), (17, 29)] (w2_generation.py, rerun), as the note now names
+
+== 10. The lead's rulings L1-L3 and (5) on AS-240, and the W2 substitute
+PASS A.L1       l.329  Section 4 carries no coverage word (88 per cent, 95, t-law, coverage, confidence); +-2 SE is named a descriptive rule, no noise model assumed
+PASS A.L1red    l.329  RED: the same text assertion on note_v12_preL.tex FAILS, as it must
+PASS A.L2       l.340  gates.json G-LINE: U(3,13) has 4 peaks >= 0.15 on [1e7, 1e8), every one a folded multiple (k <= 20, within 3/W) of its strongest; the same rule on U(13,17) (five.json) finds 9 non-harmonic peaks -- the definition can fail; the survey sentence no longer says "one line"
+PASS A.L2red    l.340  RED: the same text assertion on note_v12_preL.tex FAILS, as it must
+PASS A.L3       l.233  Theorem 2 (ii): lower relative density at least delta/80 in A, the lim inf defined in place; computed by T2.ii
+PASS A.L3red    l.233  RED: the same text assertion on note_v12_preL.tex FAILS, as it must
+PASS A.N5       l.321  the null ran on [1e5, 1e6) only; "three times" is now said of that decade (ratio >= 3.10 by A.U1a)
+PASS A.N5red    l.321  RED: the same text assertion on note_v12_preL.tex FAILS, as it must
+PASS A.D1       l.321  the Hann amplitude at theta = 0 is 1 for any set (a peak >= 0.15 that is not a line); lines lie in [0.004, 1/2] (flib FMIN); the sentence now says "every peak in [0.004,1/2]"
+PASS A.D1red    l.321  RED: the same text assertion on note_v12b_postL.tex FAILS, as it must
+PASS A.L9       l.423  flib EXCL = 6, TOL = 3, KH = 20, FMIN = 0.004 and w2_generation [1e6, 1e7), KMAX = 13: the definitions printed in Section 4.1 are the code's
+PASS A.L9red    l.423  RED: the same text assertion on note_pre_rewrite2_2026-11-30.tex FAILS, as it must
+PASS F.W2sub    l.323  SUBSTITUTE, NOT THE GATE (W2 gate VOID this run): per-start K, lines, |k|<=10 unexplained, kmax and not-generated equal the gated run of 2026-11-25 (GATE 48 / 48) on 48 of 48
+
+== 11. The third pass: Ross as a modulus, and items 2-7
+PASS A.X1       l.106  the odd numbers at the angle pi: N^-1 sum = -0.5000 (signed: not >= 1/8; modulus 0.5000 >= 1/8); Ross's Theorem 5.2 proof concludes with the modulus (ross_doc.tex l.1921: True)
+PASS A.X1red    l.106  RED: the same text assertion on note_v13_preX.tex FAILS, as it must
+PASS A.X2-7     l.321  the largest fit differences between 1e6 and 1e7: delta W 0.0225 .. 0.0460 (printed 0.022 to 0.046); the density hypothesis, the upper-density clause, "random draws", "e = 5, 6, 7" and the date are in place
+PASS A.X2-7red  l.321  RED: the same text assertion on note_v13_preX.tex FAILS, as it must
+
+150 checks, 2 failures; 965 s
+exit 1
