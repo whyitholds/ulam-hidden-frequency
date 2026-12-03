@@ -1,0 +1,18 @@
+U(1,2) K=66499 line_thr 0.0592: lines 14, non-harmonic 0 | lines>=thr {0.01: 60, 0.02: 23, 0.03: 17, 0.05: 16} non-harmonic {0.01: 41, 0.02: 4, 0.03: 1, 0.05: 0} top [(np.float64(0.409259), 0.799), (np.float64(0.046293), 0.6), (np.float64(0.362966), 0.6), (np.float64(0.455551), 0.372), (np.float64(0.181483), 0.32), (np.float64(0.227776), 0.301)] out_share 0.0008 0.7s
+   null seed 1: K=66498 top heights [0.0174, 0.0156, 0.0155]  sqrt(ln L / K) = 0.0148
+   null seed 2: K=66253 top heights [0.0172, 0.017, 0.0168]  sqrt(ln L / K) = 0.0148
+   null seed 3: K=66089 top heights [0.0191, 0.0172, 0.0168]  sqrt(ln L / K) = 0.0148
+U(3,5) K=101514 line_thr 0.0500: lines 8, non-harmonic 0 | lines>=thr {0.01: 60, 0.02: 16, 0.03: 9, 0.05: 8} non-harmonic {0.01: 42, 0.02: 1, 0.03: 0, 0.05: 0} top [(np.float64(0.319082), 0.864), (np.float64(0.361837), 0.526), (np.float64(0.404592), 0.176), (np.float64(0.042755), 0.157), (np.float64(0.276326), 0.119), (np.float64(0.08551), 0.096)] out_share 0.0005 1.0s
+   null seed 1: K=101453 top heights [0.0142, 0.0131, 0.0126]  sqrt(ln L / K) = 0.0120
+   null seed 2: K=101197 top heights [0.0142, 0.0137, 0.0132]  sqrt(ln L / K) = 0.0120
+   null seed 3: K=101110 top heights [0.0143, 0.0137, 0.0132]  sqrt(ln L / K) = 0.0120
+U(5,7) K=97562 line_thr 0.0500: lines 7, non-harmonic 0 | lines>=thr {0.01: 60, 0.02: 15, 0.03: 12, 0.05: 7} non-harmonic {0.01: 43, 0.02: 1, 0.03: 0, 0.05: 0} top [(np.float64(0.489991), 0.875), (np.float64(0.020018), 0.565), (np.float64(0.469974), 0.223), (np.float64(0.449956), 0.129), (np.float64(0.040035), 0.084), (np.float64(0.060053), 0.073)] out_share 0.0004 1.0s
+   null seed 1: K=97533 top heights [0.0148, 0.0135, 0.013]  sqrt(ln L / K) = 0.0122
+   null seed 2: K=97356 top heights [0.0144, 0.0138, 0.0137]  sqrt(ln L / K) = 0.0122
+   null seed 3: K=97163 top heights [0.0137, 0.0134, 0.0134]  sqrt(ln L / K) = 0.0122
+U(7,9) K=83755 line_thr 0.0527: lines 6, non-harmonic 0 | lines>=thr {0.01: 60, 0.02: 15, 0.03: 10, 0.05: 6} non-harmonic {0.01: 47, 0.02: 4, 0.03: 0, 0.05: 0} top [(np.float64(0.282941), 0.884), (np.float64(0.434119), 0.591), (np.float64(0.151178), 0.254), (np.float64(0.414704), 0.101), (np.float64(0.302356), 0.074), (np.float64(0.263526), 0.057)] out_share 0.0008 0.9s
+   null seed 1: K=83757 top heights [0.0149, 0.0147, 0.014]  sqrt(ln L / K) = 0.0132
+   null seed 2: K=83426 top heights [0.0147, 0.0142, 0.0141]  sqrt(ln L / K) = 0.0132
+   null seed 3: K=83456 top heights [0.0152, 0.0151, 0.0146]  sqrt(ln L / K) = 0.0132
+control wide arc [1/4, 3/4]: K=72437 lines 6 non-harmonic 0 beta2 None unexplained by 2 freqs 0 | out_share 0.331 occupied bins 36/60 runs 1
+control two arcs b1, b2: K=69894 lines 14 non-harmonic 10 beta2 0.16169999222915166 unexplained by 2 freqs 0 | out_share 0.399 occupied bins 60/60 runs 1
